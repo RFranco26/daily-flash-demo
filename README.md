@@ -5,9 +5,9 @@ Reporte diario de un hotel: ocupación, tarifa e ingresos contra presupuesto y a
 **Los datos son inventados** y lo que se guarda queda en el navegador de quien la abre.
 
 - **Flash:** hoy, mes y año a la fecha; descarga en PDF y Excel.
-- **Captura:** lee el Final Audit, revisa el cuadre de habitaciones y marca lo que falta.
+- **Captura:** lee los reportes, indica cuál falta, revisa el cuadre de habitaciones y pide confirmar antes de reemplazar un dato guardado.
 - **Histórico:** cada mes día por día y lista de días por revisar.
-- **Presupuesto:** cifras mensuales editables.
+- **Presupuesto:** cifras mensuales, protegidas con clave.
 
 Para probarla: botón «Probar un reporte de ejemplo», revisar y «Guardar día».
 

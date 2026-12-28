@@ -2,7 +2,7 @@
 {
 const $=i=>document.getElementById(i),{MESES,CAMPOS,KEYS,mesId,diasMes}=DF;
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const S={db:{},pp:{},cod:{},H:FLASH_CONFIG.habitaciones,fecha:null,per:1,dr:{},rep:{},ppd:{},edp:0,listo:0};
+const S={db:{},pp:{},cod:{},H:FLASH_CONFIG.habitaciones,fecha:null,per:1,dr:{},rep:{},fc:{},ppd:{},edp:0,listo:0};
 let base=null,dl=null,ocupado=false,reloj;
 const ymd=()=>S.fecha.split('-').map(Number);
 const N=(n,d=0)=>n==null||!isFinite(n)?'–':n.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -71,16 +71,15 @@ function pintaCaptura(){
 }
 function detalle(t){const r=valor(S.fecha)[t]||[];$('d-'+t).innerHTML=r.length?`<thead><tr>${DET[t].map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${r.map((o,i)=>`<tr>${DET[t].map(c=>`<td>${c[0]==='uc'?`<select data-t="${t}" data-i="${i}" data-c="uc" aria-label="UC/C">${['C','UC'].map(v=>`<option ${o.uc===v?'selected':''}>${v}</option>`).join('')}</select>`:`<input data-t="${t}" data-i="${i}" data-c="${c[0]}" aria-label="${c[1]}" value="${e(o[c[0]])}">`}</td>`).join('')}<td><button class="b" data-del="${t}" data-i="${i}">Quitar</button></td></tr>`).join('')}</tbody>`:''}
 function vivo(){
- const s=S.fecha,x=valor(s),g=guardado(s)||{},n=k=>+x[k]||0,v=S.H-n('pag')-n('cort')-n('usos')-n('ooo'),rp=S.rep[s],fal=faltan(x),nn=rp?.faltan?.length;cabeza();
+ const s=S.fecha,x=valor(s),g=guardado(s)||{},n=k=>+x[k]||0,v=S.H-n('pag')-n('cort')-n('usos')-n('ooo'),rp=S.rep[s],fr=reportes(s,x,g),fal=faltan(x),nn=rp?.faltan?.length;cabeza();
  for(const c of CAMPOS){const f=document.querySelector(`[data-f=${c.k}]`);if(!f)continue;const ch=!!S.dr[s]&&(x[c.k]??null)!==(g[c.k]??null);f.classList.toggle('ch',ch&&g[c.k]!=null);f.classList.toggle('vac',x[c.k]==null&&x.pag!=null&&c.k!=='nac');
   f.querySelector('small').textContent=ch&&g[c.k]!=null?'Antes decía '+ver(c,g[c.k]):AYUDA[c.k]||''}
  $('dropt').textContent=rp?'Final Audit leído. Revisa y guarda.':g.pag!=null?'Este día ya está guardado. Suelta otro reporte para actualizarlo.':'Suelta aquí el Final Audit de HotelKey';
- $('orig').hidden=!g.fa||!FlashAPI.enlaceReporte;if(g.fa&&FlashAPI.enlaceReporte)$('orig').innerHTML=`<a href="${FlashAPI.enlaceReporte(s)}" download>Descargar el reporte guardado</a>`;
  $('prog').firstElementChild.style.width=(19-fal.length)/19*100+'%';$('est2').textContent=fal.length?`${19-fal.length} de 19 datos. `+(fal.length<=4?'Falta: '+fal.map(c=>c.n.toLowerCase()).join(', ')+'.':''):'Los 19 datos están completos.';
  const P=[['pag','Pagando','#1d2bd8'],['cort','Cortesías','#b4560c'],['usos','Usos casa','#7a35b5'],['ooo','Fuera de servicio','#6a6e7e']];
  $('cua').innerHTML=x.pag==null?'':P.map(c=>`<span title="${c[1]} ${n(c[0])}" style="width:${n(c[0])/S.H*100}%;background:${c[2]}"></span>`).join('');
  $('cuat').innerHTML=x.pag==null?'<span class="mut" style="grid-column:1/-1">Aparece al subir el Final Audit.</span>':P.map(c=>`<s style="background:${c[2]}"></s><span>${c[1]}</span><b>${n(c[0])}</b>`).join('')+`<s style="background:var(--line)"></s><span>Vacías</span><b class="${v<0?'bad':''}">${v}</b><s></s><span class="mut">Total del hotel</span><span class="mut">${S.H}</span>`;
- const a=x.pag==null?[]:DF.alertas(x,S.H);if(x.pag!=null&&rp?.vacias!=null&&rp.vacias!==v)a.push(`HotelKey reporta ${rp.vacias} vacías y aquí salen ${v}.`);if(nn)a.unshift('Hay códigos de cargo sin categoría; elígela en el paso 1.');
+ const a=x.pag==null?[]:DF.alertas(x,S.H);if(x.pag!=null&&rp?.vacias!=null&&rp.vacias!==v)a.push(`HotelKey reporta ${rp.vacias} vacías y aquí salen ${v}.`);if(x.pag!=null&&fr.length)a.push((fr.length>1?'Faltan: ':'Falta: ')+fr.join(', ')+'.');if(nn)a.unshift('Hay códigos de cargo sin categoría; elígela en el paso 1.');
  $('ale').innerHTML=a.length?`<div class="aviso"><b>Revisa antes de guardar</b><ul>${a.map(t=>`<li>${e(t)}</li>`).join('')}</ul></div>`:x.pag!=null?'<p class="sm good" style="margin-top:14px">El cuadre coincide, sin avisos.</p>':'';
  $('guarda').disabled=ocupado||!S.dr[s]||!!nn;$('guarda').textContent=ocupado?'Guardando…':S.dr[s]&&fal.length?'Guardar incompleto':S.dr[s]||x.pag==null?'Guardar día':'Sin cambios por guardar';$('desc').hidden=!S.dr[s];$('ceros').hidden=!['nsc','nsn','cam'].some(k=>x[k]==null);
  const ch=n('cort')+n('usos'),lh=(x.hab||[]).length;$('x-hab').firstElementChild.textContent='Cortesías y usos casa'+(ch?`: ${lh} de ${ch} registradas`:'');$('x-eve').firstElementChild.textContent='Eventos del día'+(x.eve?.length?': '+x.eve.length:n('evi')?': hay ingreso, falta registrar el evento':'');
@@ -94,31 +93,52 @@ function limpia(s){const g=guardado(s)||{},r=S.dr[s];if(!r)return;for(const k in
 const LIB=FlashAPI.librerias||{xlsx:'xlsxlib.js',pdf:'pdflib.js',tab:'pdftabla.js'},lib={};
 const carga=n=>lib[n]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=LIB[n];s.onload=ok;s.onerror=()=>{delete lib[n];no(Error('No se pudo cargar una librería; revisa la conexión.'))};document.head.append(s)});
 async function lee(files){
- di('Leyendo reportes…');const ok=[],mal=[],fc=[];
+ di('Leyendo reportes…');const ok=[],mal=[],fc=[],abierto=S.fecha;
  try{await carga('xlsx')}catch(x){return di(x.message,1)}
  for(const f of files)try{
   const w=XLSX.read(await f.arrayBuffer(),{type:'array'});let r=null;
   for(const n of w.SheetNames){const q=XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,raw:true,blankrows:true});if(r=DF.leeFinalAudit(q)||DF.leeForecast(q))break}
   if(!r)throw Error('no reconocí el formato; captura esos datos a mano.');
-  if(r.filas){fc.push([f.name,r]);continue}
-  r.archivo=f;S.rep[r.fecha]=r;Object.assign(S.dr[r.fecha]??={},r.datos);ingresos(r.fecha);origen(r.fecha);ok.push(r.fecha);
+  if(r.filas){fc.push([f,r]);continue}
+  if(r.fecha>hoy())throw Error('trae una fecha futura, '+largo(r.fecha)+'.');
+  r.archivo=f;S.rep[r.fecha]=r;Object.assign(S.dr[r.fecha]??={},r.datos);marca(r.fecha,'fa',f.name);ingresos(r.fecha);origen(r.fecha);ok.push(r.fecha);
  }catch(x){mal.push(f.name+': '+x.message)}
- if(ok.length)S.fecha=ok.sort()[0];
- for(const[n,r]of fc){const o=DF.deForecast(r,S.fecha);if(Object.keys(o).length){Object.assign(S.dr[S.fecha]??={},o);ok.push('f')}else mal.push(n+': no trae el '+largo(S.fecha)+'.')}
- pinta();const t=ok.filter(q=>q!=='f');
- di([t.length?'Final Audit leído: '+t.map(corto).join(', ')+'.':'',ok.includes('f')?'Pronóstico y grupos aplicados al '+corto(S.fecha)+'; compáralos con el reporte.':'',...mal].filter(Boolean).join(' '),mal.length);
+ if(ok.length&&!ok.includes(S.fecha))S.fecha=ok.sort()[0];
+ for(const[f,r]of fc){const o=DF.deForecast(r,S.fecha),n=Object.keys(o).length;if(n){Object.assign(S.dr[S.fecha]??={},o);marca(S.fecha,'fc',f.name);S.fc[S.fecha]=f;ok.push('f');if(n<4)mal.push(f.name+': no trae los tres días de pronóstico.')}else mal.push(f.name+': no trae el '+largo(S.fecha)+'; revisa que sea del mismo día.')}
+ pinta();const t=ok.filter(q=>q!=='f').sort();
+ di([t.length?'Final Audit leído: '+t.map(corto).join(', ')+'.':'',S.fecha!==abierto?`Tenías abierto el ${corto(abierto)}; el reporte es del ${corto(S.fecha)} y te cambié a ese día.`:'',ok.includes('f')?'Pronóstico y grupos aplicados al '+corto(S.fecha)+'; compáralos con el reporte.':'',...mal].filter(Boolean).join(' '),mal.length);
 }
+function marca(s,t,n){(S.dr[s]??={}).rep={...(valor(s).rep||{}),[t]:n.slice(0,120)}}
 const pend=u=>u&&Object.keys(u).some(k=>u[k]!=null)?Object.fromEntries(Object.entries(u).filter(q=>q[1]!=null)):null;
 function resto(s){const u=pend(guardado(s)?.sug),r=S.dr[s];if(!u)return null;const o={};let n=0;for(const k in u){if(k in r)o[k]=null;else{o[k]=u[k];n++}}return n?o:null}
+// Reemplazar un dato ya guardado siempre se confirma, con el antes y el después a la vista
+const reemplazos=s=>{const g=guardado(s)||{},r=S.dr[s]||{};return CAMPOS.filter(c=>c.k in r&&g[c.k]!=null&&g[c.k]!==r[c.k]).map(c=>[c,g[c.k],r[c.k]])};
+function confirma(L){
+ const R=L.map(s=>[s,reemplazos(s)]).filter(q=>q[1].length);if(!R.length)return Promise.resolve(true);
+ $('cfl').innerHTML=R.map(([s,l])=>`<h3 style="margin:14px 0 2px">${largo(s)}</h3><table><thead><tr><th>Dato</th><th>Guardado</th><th>Nuevo</th></tr></thead><tbody>${l.map(([c,a,b])=>`<tr><td>${c.n}</td><td class="mut">${ver(c,a)}</td><td><b>${b==null?'vacío':ver(c,b)}</b></td></tr>`).join('')}</tbody></table>`).join('');
+ return new Promise(ok=>{const D=$('cf');D.returnValue='';D.onclose=()=>ok(D.returnValue==='si');D.showModal()});
+}
+const olvidaDia=s=>{delete S.dr[s];delete S.rep[s];delete S.fc[s]};
 async function guarda(L){
  if(!base)return di('Sin conexión con la base de datos; tus cambios siguen aquí.',1);
+ const vi=Object.fromEntries(L.map(s=>[s,guardado(s)?.act||'inicial'])),cam=new Set(L.filter(s=>reemplazos(s).length));
+ if(!await confirma(L))return di('No se guardó nada. Tus cambios siguen en pantalla.');
  ocupado=true;vivo();let n=0;
  for(const s of L){if(S.rep[s]?.faltan?.length){di('El '+corto(s)+' tiene códigos sin categoría.',1);S.fecha=s;break}
   try{const[y,m,d]=s.split('-').map(Number),ref=base.doc('dias/'+mesId(y,m)),b={dias:{[d]:{...S.dr[s],sug:resto(s),act:new Date().toISOString()}}},q=await ref.get();
-   if(q.exists)await ref.update(b);else if(q.metadata?.fromCache)throw{code:'unavailable'};else await ref.set(b);
-   const arch=S.rep[s]?.archivo;if(arch)await FlashAPI.reporte(s,arch);const o=S.db[mesId(y,m)]||{dias:{}};S.db[mesId(y,m)]={dias:{...o.dias,[d]:{...(o.dias[d]||{}),...b.dias[d],...(arch?{fa:arch.name}:{})}}};delete S.dr[s];delete S.rep[s];n++;
-  }catch(x){di('No se guardó el '+corto(s)+(x.code==='invalid_argument'?': '+(FlashAPI.sinPermiso||x.message):'. Intenta de nuevo; tus cambios siguen aquí.'),1);S.fecha=s;break}}
+   const ya=q.data?.()?.dias?.[d];if(cam.has(s)&&ya&&(ya.act||'inicial')!==vi[s])throw{code:'conflicto'};
+   if(FlashAPI.guardaDia)await FlashAPI.guardaDia(s,b.dias[d],cam.has(s)?vi[s]:'');
+   else if(q.exists)await ref.update(b);else if(q.metadata?.fromCache)throw{code:'unavailable'};else await ref.set(b);
+   const x={};for(const[t,a]of[['fa',S.rep[s]?.archivo],['fc',S.fc[s]]])if(a&&await FlashAPI.reporte(s,a,t))x[t]=a.name;
+   const o=S.db[mesId(y,m)]||{dias:{}};S.db[mesId(y,m)]={dias:{...o.dias,[d]:{...(o.dias[d]||{}),...b.dias[d],...x}}};olvidaDia(s);n++;
+  }catch(x){di(x.code==='conflicto'?'Alguien guardó el '+corto(s)+' mientras lo editabas. Ya se muestra lo que guardó; revisa y vuelve a guardar.':'No se guardó el '+corto(s)+(x.code==='invalid_argument'?': '+(FlashAPI.sinPermiso||x.message):'. Intenta de nuevo; tus cambios siguen aquí.'),1);S.fecha=s;if(x.code==='conflicto')await FlashAPI.relee?.();break}}
  ocupado=false;if(n===L.length)di(n===1?'Guardado: '+largo(L[0])+'.':n+' días guardados.');pinta();
+}
+function reportes(s,x,g){
+ const n=k=>x[k]!=null,r=x.rep||{},d=S.dr[s]?.rep||{},link=t=>g[t]&&FlashAPI.enlaceReporte?` <a href="${FlashAPI.enlaceReporte(s,t)}" download>Descargar</a>`:'';
+ const L=[['Final Audit',n('pag'),r.fa,S.rep[s]||d.fa&&d.fa!==g.rep?.fa,link('fa'),'Falta. De aquí salen habitaciones, huéspedes e ingresos.'],['Occupancy Forecast and History',['p1','p2','p3','gru'].every(n),r.fc,S.fc[s]||d.fc&&d.fc!==g.rep?.fc,link('fc'),'Falta. Súbelo o captura pronósticos y grupos en el paso 2.'],['International Guest Report',n('ext'),'',0,'','Falta. Captura las habitaciones con extranjeros en el paso 2.']];
+ $('reps').innerHTML=L.map(([t,ok,a,nu,l,f])=>`<li class="${ok?'si':''}"><b>${t}</b><span class="sm mut">${ok?(nu?'Leído: '+e(a||'')+', sin guardar.':a?'Guardado: '+e(a)+'.':'Datos capturados, sin archivo.')+l:f}</span></li>`).join('');
+ return L.filter(q=>!q[1]).map(q=>q[0]);
 }
 /* ---------- histórico ---------- */
 const anios=()=>[...new Set([...Object.keys(S.db).map(k=>+k.slice(0,4)),...Object.keys(S.pp).map(Number),+hoy().slice(0,4)])].sort((a,b)=>b-a);
@@ -128,9 +148,16 @@ function porRevisar(y){
  for(let s=y+'-01-01';s<=tope;s=DF.suma1(s,1)){const x=guardado(s);if(x?.pag==null){ini??=s;fin=s;continue}cierra();DF.alertas(x,S.H).forEach(t=>L.push([s,t]));if(pend(x.sug))L.push([s,'Tiene una corrección pendiente de aplicar.']);const n=faltan(x);if(n.length)L.push([s,'Incompleto. Falta: '+n.map(c=>c.n.toLowerCase()).join(', ')+'.'])}cierra();
  const f=S.db[y+'-02']?.dias?.[29];if(f&&diasMes(y,2)<29)L.push([null,`29 de febrero no existe en ${y}, pero el Excel trae ahí $${N(f.evi||0,2)} de eventos y $${N(f.otr||0,2)} de otros ingresos que sí suman al acumulado.`]);return L.reverse();
 }
+// el respaldo falla en silencio si nadie lo mira: aquí se ve
+function avisoResp(){
+ if(!FlashAPI.respaldo)return null;const r=FlashAPI.respaldo();if(!r)return[false,'Respaldo en la NAS: todavía no se ha hecho ninguno. Avisa a Sistemas.'];
+ const t=r.ultimo_ok&&new Date(r.ultimo_ok),h=t?(Date.now()-t)/36e5:1/0,c=t?t.toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'ninguno';
+ return r.resultado==='OK'&&h<26?[true,'Respaldado en la NAS: '+c]:[false,`El respaldo en la NAS necesita atención (${r.resultado==='OK'?'lleva más de un día sin correr':r.detalle}). Último correcto: ${c}. Avisa a Sistemas.`];
+}
 function pintaHist(){
  const[y,m]=[+$('hy').value,+$('hm').value],D=S.db[mesId(y,m)]?.dias||{},M=Math.max(diasMes(y,m),...Object.keys(D).map(Number)),L=porRevisar(y);
  $('th').innerHTML='<thead><tr><th class="name">Día</th>'+CAMPOS.map(c=>`<th title="${c.n}">${BR[c.k]}</th>`).join('')+'</tr></thead><tbody>'+[...Array(M)].map((_,i)=>{const d=i+1,s=mesId(y,m)+'-'+DF.p2(d),ok=d<=diasMes(y,m),x=D[d],w=ok?semana(s,'short'):'';return`<tr class="${/^(sáb|dom)/.test(w)?'fin':''} ${s===S.fecha?'hoy':''} ${x?.pag==null?'no':''}"><td class="name">${ok?`<button class="b" data-d="${s}" data-ir="1">${d} ${w}</button>`:d+' (no existe)'}</td>${x?CAMPOS.map(c=>`<td>${x[c.k]==null?'':N(x[c.k])}</td>`).join(''):`<td colspan="19" style="text-align:left">${s<hoy()?'Sin capturar':''}</td>`}</tr>`}).join('')+'</tbody><tfoot><tr><td class="name">Total</td>'+CAMPOS.map(c=>`<td>${/^p[123]$/.test(c.k)?'':N(DF.suma(S.db,y,m,c.k))}</td>`).join('')+'</tr></tfoot>';
+ const r=avisoResp();$('resp').hidden=!r;if(r){$('resp').textContent=r[1];$('resp').classList.toggle('no',!r[0])}
  $('revb').firstElementChild.textContent=L.length?`${L.length} ${L.length===1?'punto':'puntos'} por revisar en ${y}`:`Nada por revisar en ${y}`;
  $('rev').innerHTML=L.length?`<table><tbody>${L.map(([s,t])=>`<tr><td>${s?`<button class="b" data-d="${s}" data-ir="1">${corto(s)}</button>`:'29 feb'}</td><td>${e(t)}</td></tr>`).join('')}</tbody></table>`:'';
 }
@@ -181,7 +208,7 @@ function pinta(){
  if(!S.listo)return;const v=vista();document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+v;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});for(const q of VISTAS)$('v-'+q).hidden=q!==v;$('dia').hidden=v!=='flash'&&v!=='captura';
  cabeza();const sel=(id,l,x)=>{const o=$(id),c=o.value||x;o.innerHTML=l.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');o.value=c},[y,m]=ymd();
  sel('hy',anios().map(a=>[a,a]),y);sel('hm',MESES.map((n,i)=>[i+1,n]),m);sel('py',[...new Set([...anios(),anios()[0]+1])].sort((a,b)=>b-a).map(a=>[a,a]),y);
- const n=porRevisar(+hoy().slice(0,4)).length;$('npend').hidden=!n;$('npend').textContent=n;$('npend').title=n+' por revisar';
+ const n=porRevisar(+hoy().slice(0,4)).length+(avisoResp()?.[0]===false?1:0);$('npend').hidden=!n;$('npend').textContent=n;$('npend').title=n+' por revisar';
  if(v==='flash')pintaFlash();if(v==='captura')pintaCaptura();if(v==='historico')pintaHist();if(v==='presupuesto')pintaPp();
 }
 const ir=(s,cap)=>{if(!s)return;S.fecha=s;const[y,m]=ymd();$('hy').value=y;$('hm').value=m;if(cap&&vista()!=='captura')location.hash='captura';else pinta()};
@@ -209,7 +236,7 @@ document.addEventListener('change',async ev=>{const t=ev.target;
  else if(t.id==='file'){const f=[...t.files];t.value='';if(f.length)lee(f)}
  else if(t.dataset.cod&&t.value){S.cod={...S.cod,[t.dataset.cod]:t.value};for(const s in S.rep)ingresos(s);pintaCaptura();try{const r=base.doc('config/codigos'),q=await r.get();q.exists?await r.update({map:{[t.dataset.cod]:t.value}}):await r.set({map:S.cod})}catch{di('La categoría se usó, pero no se pudo guardar para la próxima vez.',1)}}});
 $('ant').onclick=()=>ir(DF.suma1(S.fecha,-1));$('sig').onclick=()=>ir(DF.suma1(S.fecha,1));
-$('guarda').onclick=()=>guarda([S.fecha]);$('desc').onclick=()=>{delete S.dr[S.fecha];delete S.rep[S.fecha];pintaCaptura();di('Cambios descartados.')};
+$('guarda').onclick=()=>guarda([S.fecha]);$('desc').onclick=()=>{olvidaDia(S.fecha);pintaCaptura();di('Cambios descartados.')};
 $('pdf').onclick=()=>baja(aPDF);$('xls').onclick=()=>baja(aXLS);
 $('pcop').onclick=()=>{const y=+$('py').value;S.ppd[y]=structuredClone(S.pp[y-1]);pintaPp()};
 const abre=()=>{S.edp=1;cuenta();pintaPp()};
