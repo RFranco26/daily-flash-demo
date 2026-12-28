@@ -64,7 +64,6 @@
       doc: ruta => ({ get: async () => ({ exists: true }), update: b => escribe(ruta, b), set: b => escribe(ruta, b) }),
       collection: c => ({ onSnapshot(f) { oyentes.push([c, f]); setTimeout(avisa); } })
     }),
-    reporte: async () => {},
     descargas: { async save({ filename, data }) {
       const a = document.createElement("a"); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data]));
       a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);

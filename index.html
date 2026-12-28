@@ -73,7 +73,7 @@ nav i{font-style:normal;font-size:13px;font-weight:600;background:#ffd27a;color:
 #reps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}#reps li{display:grid;grid-template-columns:20px 1fr;gap:0 10px}#reps li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--amb);margin-top:4px;grid-row:span 2}#reps li.si::before{background:var(--good);border-color:var(--good)}#reps b{font-weight:600}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .f{display:grid;grid-template-columns:1fr 128px;gap:2px 12px;align-items:center;padding:6px 0}.f input{text-align:right;width:100%;font-variant-numeric:tabular-nums}.f small{font-size:13px;color:var(--mut);display:block}
-.f.vac input{border-color:var(--amb);border-width:2px;background:var(--warn)}.f.ch input{border-color:var(--blue);border-width:2px}
+.f.blq input{background:var(--soft);border-color:transparent;cursor:default}.f.vac input{border-color:var(--amb);border-width:2px;background:var(--warn)}.f.ch input{border-color:var(--blue);border-width:2px}
 aside{position:sticky;top:76px;background:var(--soft);border-radius:14px;padding:20px}aside .p{width:100%;min-height:50px;font-size:17px}
 #prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 6px}#prog i{display:block;height:100%;background:var(--good);transition:width .2s}
 #cua{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--line);margin:10px 0 8px}#cuat{display:grid;grid-template-columns:auto 1fr auto;gap:3px 9px;font-size:15px;align-items:center;font-variant-numeric:tabular-nums}#cuat s{width:11px;height:11px;border-radius:3px;text-decoration:none}
@@ -86,9 +86,9 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;f
 <section id="v-captura" hidden><div id="lote" class="row" style="margin-bottom:14px"></div><div id="sug"></div>
  <div id="cap"><div>
   <div class="paso"><div class="row sp"><h2>1. Sube los reportes de HotelKey</h2></div>
-   <div id="drop"><div><b id="dropt"></b><p class="mut sm">En Excel. Puedes soltar varios juntos; el Forecast se aplica al día del Final Audit.</p></div><label class="b p" for="file">Elegir archivos</label><input type="file" id="file" multiple accept=".xlsx,.xls,.csv"></div><ul id="reps"></ul><div id="cods"></div></div>
+   <div id="drop"><div><b id="dropt"></b><p class="mut sm">En Excel. Puedes soltar varios juntos; el Forecast se aplica al día del Final Audit.</p></div><label class="b p" for="file">Elegir archivos</label><input type="file" id="file" multiple accept=".xlsx"></div><ul id="reps"></ul><div id="cods"></div></div>
   <div class="paso"><div class="row sp"><h2>2. Completa lo que no trae el reporte</h2><button class="lk sm" id="ceros">Poner en 0 no shows y caminados vacíos</button></div><div class="cols" id="fm"></div></div>
-  <div class="paso"><div class="row sp"><h2>3. Revisa lo que se leyó</h2></div><div class="cols" id="fa"></div></div>
+  <div class="paso"><div class="row sp"><h2>3. Revisa lo que se leyó</h2><button class="lk sm" id="edc"></button></div><p id="edt" class="est" style="margin:-6px 0 10px"></p><div class="cols" id="fa"></div></div>
   <div><details id="x-hab"><summary></summary><div><div class="scroll"><table class="det" id="d-hab"></table></div><button class="b" data-add="hab">Agregar habitación</button></div></details>
    <details id="x-eve"><summary></summary><div><div class="scroll"><table class="det" id="d-eve"></table></div><button class="b" data-add="eve">Agregar evento</button></div></details>
    <details id="x-obs"><summary>Observaciones</summary><div><textarea id="obs" aria-label="Observaciones"></textarea></div></details></div>
@@ -119,6 +119,7 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;f
 <style>#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100vw - 32px));background:light-dark(#12141c,#eceef5);color:light-dark(#fff,#12141c);border-radius:10px;padding:13px 18px;box-shadow:0 8px 28px #0005;z-index:9;display:flex;gap:16px;align-items:center}#msg span{min-width:0}#msg.bad{background:light-dark(#98160f,#ffb4ad);color:light-dark(#fff,#3a0503)}@media(max-width:980px){#msg{bottom:78px}}#msg button{flex:none;border:0;background:none;min-height:32px;text-decoration:underline}</style>
 <style>dialog{border:0;border-radius:14px;padding:24px;width:min(560px,calc(100vw - 32px));max-height:86vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}dialog::backdrop{background:#0b0d16a6}#cfl{max-height:50vh;overflow:auto}</style>
 <dialog id="cf" aria-labelledby="cft"><form method="dialog"><h2 id="cft">¿Reemplazar datos ya guardados?</h2><div id="cfl"></div><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="b" value="no" autofocus>Cancelar</button><button class="b p" value="si">Reemplazar y guardar</button></div></form></dialog>
+<dialog id="ck" aria-labelledby="ckt"><form id="ckf"><h2 id="ckt">Modificar datos del reporte</h2><p class="mut" style="margin:8px 0 16px">Estos datos vienen de HotelKey. Cámbialos a mano solo si no puedes subir el reporte correcto; el cambio queda registrado.</p><label for="ckc"><b>Clave</b></label><input type="password" id="ckc" autocomplete="off" aria-describedby="cka" style="width:100%;margin-top:6px"><p id="cka" class="sm" style="margin-top:8px"></p><div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="b" id="ckx">Cancelar</button><button class="b p">Continuar</button></div></form></dialog>
 <div id="msg" role="status" hidden><span></span><button>Cerrar</button></div>
 <script src="config.js"></script>
 <script src="flash.js"></script>

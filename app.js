@@ -2,7 +2,7 @@
 {
 const $=i=>document.getElementById(i),{MESES,CAMPOS,KEYS,mesId,diasMes}=DF;
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const S={db:{},pp:{},cod:{},H:FLASH_CONFIG.habitaciones,fecha:null,per:1,dr:{},rep:{},fc:{},ppd:{},edp:0,listo:0};
+const S={db:{},pp:{},cod:{},H:FLASH_CONFIG.habitaciones,fecha:null,per:1,dr:{},rep:{},fc:{},ar:{},ppd:{},edp:0,edc:0,listo:0};
 let base=null,dl=null,ocupado=false,reloj;
 const ymd=()=>S.fecha.split('-').map(Number);
 const N=(n,d=0)=>n==null||!isFinite(n)?'–':n.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -62,6 +62,11 @@ function pintaFlash(){
 /* ---------- captura ---------- */
 const DET={hab:[['no','N° hab.'],['uc','UC/C'],['nom','Nombre'],['emp','Empresa'],['aut','Autoriza']],eve:[['no','No.'],['tipo','Tipo de evento'],['sal','Salón'],['pax','PAX'],['cli','Cliente | Compañía']]};
 const MANUAL=['p1','p2','p3','gru','ext','nac','nsc','nsn','cam','pax'],AYUDA={p1:'Forecast: Total Rooms Sold Allocated, hoy',p2:'Misma columna, mañana',p3:'Misma columna, pasado mañana',gru:'Forecast: Group Rooms Picked Up',ext:'International Guest: habitaciones',nac:'Se calcula: pagando − extranjero',nsc:'Lo da recepción',nsn:'Lo da recepción',cam:'Lo da recepción',pax:'Personas en eventos del día'};
+// Lo que viene de un reporte se bloquea: se corrige subiendo el reporte correcto o, a mano, con la clave
+const DEL_FA=['pag','cort','usos','ooo','hue','lle','ing','evi','otr'];
+const bloq=(s,k)=>DEL_FA.includes(k)||k==='nac'||(valor(s).rep?.fk||'').split(',').includes(k);
+const autoNac=x=>x.pag!=null&&x.ext!=null?x.pag-x.ext:null;
+const forzados=s=>{const g=guardado(s)||{},r=S.dr[s]||{},a=S.ar[s]||{};return KEYS.filter(k=>k in r&&(r[k]??null)!==(g[k]??null)&&bloq(s,k)&&!(k in a&&a[k]===r[k])&&!(k==='nac'&&(r.nac??null)===autoNac(valor(s))))};
 const aNum=t=>{t=String(t).replace(/[$,\s]/g,'');return t===''?null:isFinite(+t)?+t:NaN};
 const plata=c=>c.$?2:0,ver=(c,v)=>v==null?'':N(v,plata(c)||(Number.isInteger(v)?0:2));
 function pintaCaptura(){
@@ -73,7 +78,9 @@ function detalle(t){const r=valor(S.fecha)[t]||[];$('d-'+t).innerHTML=r.length?`
 function vivo(){
  const s=S.fecha,x=valor(s),g=guardado(s)||{},n=k=>+x[k]||0,v=S.H-n('pag')-n('cort')-n('usos')-n('ooo'),rp=S.rep[s],fr=reportes(s,x,g),fal=faltan(x),nn=rp?.faltan?.length;cabeza();
  for(const c of CAMPOS){const f=document.querySelector(`[data-f=${c.k}]`);if(!f)continue;const ch=!!S.dr[s]&&(x[c.k]??null)!==(g[c.k]??null);f.classList.toggle('ch',ch&&g[c.k]!=null);f.classList.toggle('vac',x[c.k]==null&&x.pag!=null&&c.k!=='nac');
-  f.querySelector('small').textContent=ch&&g[c.k]!=null?'Antes decía '+ver(c,g[c.k]):AYUDA[c.k]||''}
+  const bl=bloq(s,c.k);f.classList.toggle('blq',bl&&!S.edc);f.querySelector('input').readOnly=bl&&!S.edc;
+  f.querySelector('small').textContent=ch&&g[c.k]!=null?'Antes decía '+ver(c,g[c.k]):bl&&c.src==='Forecast'?'Del Forecast':AYUDA[c.k]||''}
+ $('edc').textContent=S.edc?'Bloquear de nuevo':conClave()?'Modificar con clave':'Modificar';$('edt').textContent=S.edc?'Desbloqueado: puedes corregir a mano. Se bloquea otra vez al guardar.':'Vienen del reporte y están bloqueados. Si algo está mal, sube el reporte correcto.';$('edt').classList.toggle('no',!!S.edc);
  $('dropt').textContent=rp?'Final Audit leído. Revisa y guarda.':g.pag!=null?'Este día ya está guardado. Suelta otro reporte para actualizarlo.':'Suelta aquí el Final Audit de HotelKey';
  $('prog').firstElementChild.style.width=(19-fal.length)/19*100+'%';$('est2').textContent=fal.length?`${19-fal.length} de 19 datos. `+(fal.length<=4?'Falta: '+fal.map(c=>c.n.toLowerCase()).join(', ')+'.':''):'Los 19 datos están completos.';
  const P=[['pag','Pagando','#1d2bd8'],['cort','Cortesías','#b4560c'],['usos','Usos casa','#7a35b5'],['ooo','Fuera de servicio','#6a6e7e']];
@@ -87,7 +94,7 @@ function vivo(){
  const u=!S.dr[s]&&pend(g.sug);$('sug').innerHTML=u?`<div class="aviso row sp" style="margin-bottom:20px"><span><b>Corrección pendiente.</b> ${Object.keys(u).map(k=>{const c=CAMPOS.find(c=>c.k===k);return c?`${c.n}: ${ver(c,g[k])} → ${ver(c,u[k])}`:''}).join('; ')}.</span><button class="b" id="apl">Aplicar corrección</button></div>`:'';
  const L=Object.keys(S.dr).sort();$('lote').innerHTML=L.length>1?`<span class="sm">Días sin guardar:</span>${L.map(q=>`<button class="b" data-d="${q}" ${q===s?'aria-current="true" style="border-color:var(--blue);border-width:2px"':''}>${corto(q)}</button>`).join('')}<button class="b p" id="todos" ${ocupado?'disabled':''}>Guardar los ${L.length} días</button>`:'';
 }
-function ingresos(s){const r=S.rep[s],c=DF.clasifica(r.cargos,r.cuartos,S.cod);r.faltan=c.faltan;Object.assign(S.dr[s]??={},{ing:c.ing,evi:c.evi,otr:c.otr})}
+function ingresos(s){const r=S.rep[s],c=DF.clasifica(r.cargos,r.cuartos,S.cod);r.faltan=c.faltan;const v={ing:c.ing,evi:c.evi,otr:c.otr};Object.assign(S.dr[s]??={},v);Object.assign(S.ar[s]??={},v)}
 function origen(s){const x=valor(s);if(x.pag!=null&&x.ext!=null)(S.dr[s]??={}).nac=x.pag-x.ext}
 function limpia(s){const g=guardado(s)||{},r=S.dr[s];if(!r)return;for(const k in r)if(!S.rep[s]&&KEYS.includes(k)&&(r[k]??null)===(g[k]??null))delete r[k];if(!Object.keys(r).length)delete S.dr[s]}
 const LIB=FlashAPI.librerias||{xlsx:'xlsxlib.js',pdf:'pdflib.js',tab:'pdftabla.js'},lib={};
@@ -96,15 +103,16 @@ async function lee(files){
  di('Leyendo reportes…');const ok=[],mal=[],fc=[],abierto=S.fecha;
  try{await carga('xlsx')}catch(x){return di(x.message,1)}
  for(const f of files)try{
+  if(!/\.xlsx$/i.test(f.name))throw Error('expórtalo de HotelKey en Excel (.xlsx).');
   const w=XLSX.read(await f.arrayBuffer(),{type:'array'});let r=null;
   for(const n of w.SheetNames){const q=XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,raw:true,blankrows:true});if(r=DF.leeFinalAudit(q)||DF.leeForecast(q))break}
   if(!r)throw Error('no reconocí el formato; captura esos datos a mano.');
   if(r.filas){fc.push([f,r]);continue}
   if(r.fecha>hoy())throw Error('trae una fecha futura, '+largo(r.fecha)+'.');
-  r.archivo=f;S.rep[r.fecha]=r;Object.assign(S.dr[r.fecha]??={},r.datos);marca(r.fecha,'fa',f.name);ingresos(r.fecha);origen(r.fecha);ok.push(r.fecha);
+  r.archivo=f;S.rep[r.fecha]=r;Object.assign(S.dr[r.fecha]??={},r.datos);S.ar[r.fecha]={...(S.ar[r.fecha]||{}),...r.datos};marca(r.fecha,'fa',f.name);ingresos(r.fecha);origen(r.fecha);ok.push(r.fecha);
  }catch(x){mal.push(f.name+': '+x.message)}
  if(ok.length&&!ok.includes(S.fecha))S.fecha=ok.sort()[0];
- for(const[f,r]of fc){const o=DF.deForecast(r,S.fecha),n=Object.keys(o).length;if(n){Object.assign(S.dr[S.fecha]??={},o);marca(S.fecha,'fc',f.name);S.fc[S.fecha]=f;ok.push('f');if(n<4)mal.push(f.name+': no trae los tres días de pronóstico.')}else mal.push(f.name+': no trae el '+largo(S.fecha)+'; revisa que sea del mismo día.')}
+ for(const[f,r]of fc){const o=DF.deForecast(r,S.fecha),n=Object.keys(o).length;if(n){Object.assign(S.dr[S.fecha]??={},o);Object.assign(S.ar[S.fecha]??={},o);marca(S.fecha,'fc',f.name);S.dr[S.fecha].rep.fk=Object.keys(o).join();S.fc[S.fecha]=f;ok.push('f');if(n<4)mal.push(f.name+': no trae los tres días de pronóstico.')}else mal.push(f.name+': no trae el '+largo(S.fecha)+'; revisa que sea del mismo día.')}
  pinta();const t=ok.filter(q=>q!=='f').sort();
  di([t.length?'Final Audit leído: '+t.map(corto).join(', ')+'.':'',S.fecha!==abierto?`Tenías abierto el ${corto(abierto)}; el reporte es del ${corto(S.fecha)} y te cambié a ese día.`:'',ok.includes('f')?'Pronóstico y grupos aplicados al '+corto(S.fecha)+'; compáralos con el reporte.':'',...mal].filter(Boolean).join(' '),mal.length);
 }
@@ -118,22 +126,31 @@ function confirma(L){
  $('cfl').innerHTML=R.map(([s,l])=>`<h3 style="margin:14px 0 2px">${largo(s)}</h3><table><thead><tr><th>Dato</th><th>Guardado</th><th>Nuevo</th></tr></thead><tbody>${l.map(([c,a,b])=>`<tr><td>${c.n}</td><td class="mut">${ver(c,a)}</td><td><b>${b==null?'vacío':ver(c,b)}</b></td></tr>`).join('')}</tbody></table>`).join('');
  return new Promise(ok=>{const D=$('cf');D.returnValue='';D.onclose=()=>ok(D.returnValue==='si');D.showModal()});
 }
-const olvidaDia=s=>{delete S.dr[s];delete S.rep[s];delete S.fc[s]};
+const olvidaDia=s=>{delete S.dr[s];delete S.rep[s];delete S.fc[s];delete S.ar[s]};
 async function guarda(L){
  if(!base)return di('Sin conexión con la base de datos; tus cambios siguen aquí.',1);
  const vi=Object.fromEntries(L.map(s=>[s,guardado(s)?.act||'inicial'])),cam=new Set(L.filter(s=>reemplazos(s).length));
+ const fz=new Set(L.filter(s=>forzados(s).length));if(fz.size&&!await pideCaptura())return di('No se guardó nada. Los datos del reporte solo se cambian a mano con la clave.',1);
  if(!await confirma(L))return di('No se guardó nada. Tus cambios siguen en pantalla.');
  ocupado=true;vivo();let n=0;
  for(const s of L){if(S.rep[s]?.faltan?.length){di('El '+corto(s)+' tiene códigos sin categoría.',1);S.fecha=s;break}
   try{const[y,m,d]=s.split('-').map(Number),ref=base.doc('dias/'+mesId(y,m)),b={dias:{[d]:{...S.dr[s],sug:resto(s),act:new Date().toISOString()}}},q=await ref.get();
    const ya=q.data?.()?.dias?.[d];if(cam.has(s)&&ya&&(ya.act||'inicial')!==vi[s])throw{code:'conflicto'};
-   if(FlashAPI.guardaDia)await FlashAPI.guardaDia(s,b.dias[d],cam.has(s)?vi[s]:'');
+   if(FlashAPI.guardaDia)await FlashAPI.guardaDia(s,b.dias[d],cam.has(s)?vi[s]:'',fz.has(s)?clave:null,{fa:S.rep[s]?.archivo,fc:S.fc[s]});
    else if(q.exists)await ref.update(b);else if(q.metadata?.fromCache)throw{code:'unavailable'};else await ref.set(b);
-   const x={};for(const[t,a]of[['fa',S.rep[s]?.archivo],['fc',S.fc[s]]])if(a&&await FlashAPI.reporte(s,a,t))x[t]=a.name;
+   const x={};if(FlashAPI.guardaDia)for(const[t,a]of[['fa',S.rep[s]?.archivo],['fc',S.fc[s]]])if(a)x[t]=a.name;
    const o=S.db[mesId(y,m)]||{dias:{}};S.db[mesId(y,m)]={dias:{...o.dias,[d]:{...(o.dias[d]||{}),...b.dias[d],...x}}};olvidaDia(s);n++;
-  }catch(x){di(x.code==='conflicto'?'Alguien guardó el '+corto(s)+' mientras lo editabas. Ya se muestra lo que guardó; revisa y vuelve a guardar.':'No se guardó el '+corto(s)+(x.code==='invalid_argument'?': '+(FlashAPI.sinPermiso||x.message):'. Intenta de nuevo; tus cambios siguen aquí.'),1);S.fecha=s;if(x.code==='conflicto')await FlashAPI.relee?.();break}}
- ocupado=false;if(n===L.length)di(n===1?'Guardado: '+largo(L[0])+'.':n+' días guardados.');pinta();
+  }catch(x){if(x.code==='clave')cierraCaptura();di(x.code==='conflicto'?'Alguien guardó el '+corto(s)+' mientras lo editabas. Ya se muestra lo que guardó; revisa y vuelve a guardar.':'No se guardó el '+corto(s)+(x.code==='clave'?': '+x.message+'.':x.code==='invalid_argument'?': '+(FlashAPI.sinPermiso||x.message):'. Intenta de nuevo; tus cambios siguen aquí.'),1);S.fecha=s;if(x.code==='conflicto')await FlashAPI.relee?.();break}}
+ ocupado=false;if(n===L.length)cierraCaptura();if(n===L.length)di(n===1?'Guardado: '+largo(L[0])+'.':n+' días guardados.');pinta();
 }
+// pide la clave para tocar a mano un dato del reporte; donde no hay clave (Claude) decide el permiso de la página
+function pideCaptura(){
+ if(!conClave()||clave)return Promise.resolve(true);
+ return new Promise(ok=>{const D=$('ck');$('ckc').value='';$('cka').textContent=FlashAPI.pistaClave||'';
+  $('ckf').onsubmit=async ev=>{ev.preventDefault();const c=$('ckc').value;if(!c)return;try{await FlashAPI.entraPpto(c);clave=c;cuenta();D.close()}catch(x){$('ckc').value='';$('cka').textContent=x.message;$('ckc').focus()}};
+  $('ckx').onclick=()=>D.close();D.onclose=()=>{$('ckc').value='';ok(!!clave)};D.showModal();$('ckc').focus()});
+}
+function cierraCaptura(){S.edc=0;if(!S.edp)olvida()}
 function reportes(s,x,g){
  const n=k=>x[k]!=null,r=x.rep||{},d=S.dr[s]?.rep||{},link=t=>g[t]&&FlashAPI.enlaceReporte?` <a href="${FlashAPI.enlaceReporte(s,t)}" download>Descargar</a>`:'';
  const L=[['Final Audit',n('pag'),r.fa,S.rep[s]||d.fa&&d.fa!==g.rep?.fa,link('fa'),'Falta. De aquí salen habitaciones, huéspedes e ingresos.'],['Occupancy Forecast and History',['p1','p2','p3','gru'].every(n),r.fc,S.fc[s]||d.fc&&d.fc!==g.rep?.fc,link('fc'),'Falta. Súbelo o captura pronósticos y grupos en el paso 2.'],['International Guest Report',n('ext'),'',0,'','Falta. Captura las habitaciones con extranjeros en el paso 2.']];
@@ -166,7 +183,7 @@ const PC5=[['pag','Hab. pagando'],['ing','Ingreso hotel ($)'],['evi','Eventos in
 const ppDe=y=>S.ppd[y]||S.pp[y]||{};
 let clave=null,trasClave=null,quieto; // la clave vive solo en memoria y se olvida al guardar, cancelar o tras 10 minutos
 const conClave=()=>!!FlashAPI.clavePpto;
-const olvida=()=>{clave=null;clearTimeout(quieto)},cuenta=()=>{clearTimeout(quieto);if(S.edp)quieto=setTimeout(()=>{olvida();if(!Object.keys(S.ppd).length){S.edp=0;if(vista()==='presupuesto')pintaPp()}},600000)};
+const olvida=()=>{clave=null;clearTimeout(quieto)},cuenta=()=>{clearTimeout(quieto);if(clave||S.edp)quieto=setTimeout(()=>{olvida();if(S.edc){S.edc=0;if(vista()==='captura')vivo()}if(S.edp&&!Object.keys(S.ppd).length){S.edp=0;if(vista()==='presupuesto')pintaPp()}},600000)};
 function pideClave(f){trasClave=f;$('pcl').hidden=false;$('clave').value='';$('pcla').textContent=FlashAPI.pistaClave||'';$('clave').focus()}
 function cierraClave(){$('pcl').hidden=true;$('clave').value='';trasClave=null}
 function pintaPp(){const y=+$('py').value,p=ppDe(y),ed=S.edp,v=n=>n==null?'':N(n,Number.isInteger(n)?0:2);
@@ -212,7 +229,7 @@ function pinta(){
  if(v==='flash')pintaFlash();if(v==='captura')pintaCaptura();if(v==='historico')pintaHist();if(v==='presupuesto')pintaPp();
 }
 const ir=(s,cap)=>{if(!s)return;S.fecha=s;const[y,m]=ymd();$('hy').value=y;$('hm').value=m;if(cap&&vista()!=='captura')location.hash='captura';else pinta()};
-addEventListener('hashchange',()=>{if(S.edp&&!Object.keys(S.ppd).length){S.edp=0;olvida()}cierraClave();pinta();scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(S.edc)cierraCaptura();if(S.edp&&!Object.keys(S.ppd).length){S.edp=0;olvida()}cierraClave();pinta();scrollTo(0,0)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset;
  if(t.d){const y=scrollY;ir(t.d,t.ir);if(!t.ir)scrollTo(0,y)}else if(t.p){S.per=+t.p;pinta()}
  else if(t.add){const r=[...(valor(S.fecha)[t.add]||[])];r.push(t.add==='hab'?{uc:'C'}:{no:r.length+1});poner(t.add,r);detalle(t.add);vivo();$('d-'+t.add).querySelector('tr:last-child input').focus()}
@@ -220,14 +237,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(b.id==='apl'){S.dr[S.fecha]={...pend(guardado(S.fecha).sug)};pintaCaptura();di('Corrección puesta en el formulario. Revisa y guarda.')}
  else if(b.id==='todos')guarda(Object.keys(S.dr).sort());
  else if(b.id==='ceros'){for(const k of['nsc','nsn','cam'])if(valor(S.fecha)[k]==null){poner(k,0);$('c-'+k).value='0'}vivo()}
+ else if(b.id==='edc'){if(S.edc){cierraCaptura();vivo()}else pideCaptura().then(q=>{if(q){S.edc=1;vivo();$('c-pag').focus()}})}
  else if(b.id==='ircap')ir(S.fecha,1);
  else if(b.parentNode===$('msg'))di('')});
 const sumaPax=r=>{const n=r.reduce((a,o)=>a+(aNum(o.pax??'')||0),0);poner('pax',n);$('c-pax').value=N(n)};
 document.addEventListener('focusin',ev=>{if(ev.target.dataset?.k)ev.target.select()});
-document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||!ev.target.dataset?.k)return;ev.preventDefault();const l=[...document.querySelectorAll('[data-k]')];(l[l.indexOf(ev.target)+1]||$('guarda')).focus()});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||!ev.target.dataset?.k)return;ev.preventDefault();const l=[...document.querySelectorAll('[data-k]')].filter(i=>!i.readOnly||i===ev.target);(l[l.indexOf(ev.target)+1]||$('guarda')).focus()});
 document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;
  if(d.k){const n=aNum(t.value);t.setAttribute('aria-invalid',Number.isNaN(n));if(Number.isNaN(n)){$('est2').textContent='Escribe solo números en '+CAMPOS.find(c=>c.k===d.k).n.toLowerCase()+'.';$('guarda').disabled=true;return}
-  poner(d.k,n);if(d.k==='pag'||d.k==='ext'){origen(S.fecha);const x=valor(S.fecha);$('c-nac').value=x.nac==null?'':N(x.nac)}limpia(S.fecha);vivo()}
+  poner(d.k,n);if(S.edc)cuenta();if(d.k==='pag'||d.k==='ext'){origen(S.fecha);if(d.k==='ext'&&n==null)poner('nac',null);const x=valor(S.fecha);$('c-nac').value=x.nac==null?'':N(x.nac)}limpia(S.fecha);vivo()}
  else if(d.t){const r=(valor(S.fecha)[d.t]||[]).map(o=>({...o}));r[+d.i][d.c]=t.value;poner(d.t,r);if(d.c==='pax')sumaPax(r);vivo()}
  else if(t.id==='obs'){poner('obs',t.value);vivo()}
  else if(d.pp){const n=aNum(t.value),y=+$('py').value;if(Number.isNaN(n))return di('Escribe solo números.',1);const p=S.ppd[y]??=structuredClone(S.pp[y]||{});(p[d.pp]??=Array(12).fill(null))[+d.i]=n;totPp();cuenta()}});
@@ -249,7 +267,7 @@ $('pg').onclick=async()=>{const y=+$('py').value;if(!S.ppd[y])return;if(!base)re
 for(const n of['dragover','drop'])addEventListener(n,ev=>{if(ev.target.closest?.('#drop'))return;ev.preventDefault();if(ev.dataTransfer)ev.dataTransfer.dropEffect='none';if(n==='drop')di('Los reportes se suben solo en Captura.',1)}); // fuera del recuadro no se recibe nada
 const dz=$('drop');for(const n of['dragover','dragleave','drop'])dz.addEventListener(n,ev=>{ev.preventDefault();dz.classList.toggle('over',n==='dragover');if(n==='drop'&&ev.dataTransfer.files.length)lee([...ev.dataTransfer.files])});
 async function arranca(prev){
- if(prev?.dr){S.dr=prev.dr;S.rep=prev.rep||{};S.ppd=prev.ppd||{};S.fecha=prev.fecha;S.per=prev.per??1;S.edp=Object.keys(S.ppd).length?1:0}
+ if(prev?.dr){S.dr=prev.dr;S.rep=prev.rep||{};S.ar=prev.ar||{};S.ppd=prev.ppd||{};S.fecha=prev.fecha;S.per=prev.per??1;S.edp=Object.keys(S.ppd).length?1:0}
  const lento=setTimeout(()=>{$('estado').textContent='Todavía no responde la base de datos. Sigo intentando…'},10000);
  dl=FlashAPI.descargas;base=await FlashAPI.abrir();
  if(!base){clearTimeout(lento);$('estado').textContent=FlashAPI.sinDatos||'No responde el servidor del Daily Flash. Recarga la página; si sigue igual, avisa a Sistemas.';return}
@@ -261,7 +279,7 @@ async function arranca(prev){
  oye('dias',s=>{S.db={};s.docs.forEach(d=>S.db[d.id]=d.data());v.d=1});oye('presupuesto',s=>{S.pp={};s.docs.forEach(d=>S.pp[d.id]=d.data());v.p=1});
  oye('config',s=>s.docs.forEach(d=>{if(d.id==='codigos')S.cod={...(d.data().map||{})};if(d.id==='hotel')S.H=d.data().hab||S.H}));
 }
-const estado=()=>({dr:S.dr,ppd:S.ppd,fecha:S.fecha,per:S.per,rep:Object.fromEntries(Object.entries(S.rep).map(([k,{archivo,...r}])=>[k,r]))});
+const estado=()=>({dr:S.dr,ar:S.ar,ppd:S.ppd,fecha:S.fecha,per:S.per,rep:Object.fromEntries(Object.entries(S.rep).map(([k,{archivo,...r}])=>[k,r]))});
 if(FlashAPI.inicia)FlashAPI.inicia(arranca,estado);
 else{addEventListener('beforeunload',ev=>{if(Object.keys(S.dr).length||Object.keys(S.ppd).length)ev.preventDefault()});arranca()}
 }
