@@ -221,10 +221,11 @@ async function baja(f){if(!dl)return di('La descarga no está disponible.',1);
 const flash=()=>{const[y,m,d]=ymd();return DF.flash(S.db,S.pp[y],y,m,d,S.H)};
 async function aPDF(){
  await carga('pdf');await carga('tab');const F=flash(),[y]=ymd(),x=guardado(S.fecha)||{},D=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'letter'});
- D.setFont('helvetica','bold').setFontSize(13).text('Daily Flash correspondiente al '+largo(S.fecha),10,11);D.setFont('helvetica','normal').setFontSize(8).text(''+FLASH_CONFIG.hotel+'. Formato: BY-CN-FR-001. Habitaciones del hotel: '+S.H,10,15.5);
+ D.setFont('helvetica','bold').setFontSize(13).text('Daily Flash correspondiente al '+largo(S.fecha),10,11);D.setFont('helvetica','normal').setFontSize(8).text([[FLASH_CONFIG.hotel,FLASH_CONFIG.direccion].filter(Boolean).join('. '),[FLASH_CONFIG.formato&&'Formato: '+FLASH_CONFIG.formato,'Habitaciones del hotel: '+S.H].filter(Boolean).join('. ')],10,15);
+ const lg=$('plogo');if(lg.complete&&lg.naturalWidth)D.addImage(lg,'PNG',227,4,42,42*lg.naturalHeight/lg.naturalWidth);
  const st={fontSize:6.8,cellPadding:.75,halign:'right',lineColor:[215,216,224],lineWidth:.1,textColor:20},hd={fillColor:[29,43,216],textColor:255,halign:'center'};
  const neg=h=>{if(h.section==='body'&&typeof h.cell.raw==='string'&&/^-/.test(h.cell.raw))h.cell.styles.textColor=[192,24,24]};
- D.autoTable({startY:18,margin:{left:10,right:10},theme:'grid',styles:st,headStyles:hd,columnStyles:{0:{halign:'left',cellWidth:31}},didParseCell:neg,
+ D.autoTable({startY:20.5,margin:{left:10,right:10},theme:'grid',styles:st,headStyles:hd,columnStyles:{0:{halign:'left',cellWidth:31}},didParseCell:neg,
   head:[['',...['Hoy','Mes a la fecha','Año a la fecha'].map(t=>({content:t,colSpan:5}))],['Concepto',...[0,1,2].flatMap(()=>['Real','Ppto.','Var.',String(y-1),'Var.'])]],
   body:FILAS.map(f=>f.length===1?[{content:f[0],colSpan:16,styles:{halign:'left',fontStyle:'bold',fillColor:[238,239,248]}}]:[f[1],...[0,1,2].flatMap(i=>celdas(F,f[0],i).map(v=>f[2]==='%'?PC(v):N(v)))])});
  const y0=D.lastAutoTable.finalY+4,ch=(tits,xx,w)=>{D.autoTable({startY:y0,margin:{left:xx,right:0},tableWidth:w,theme:'grid',styles:st,headStyles:hd,columnStyles:{0:{halign:'left'}},head:[['','Hoy','Mes','Año']],body:tits.flatMap(([t,r])=>[[{content:t,colSpan:4,styles:{halign:'left',fontStyle:'bold',fillColor:[238,239,248]}}],...r.map(([k,n,d])=>[n,...[0,1,2].map(i=>N(F.R[k][i],d||0))])])});return D.lastAutoTable.finalY};
@@ -237,13 +238,17 @@ async function aPDF(){
 }
 async function aXLS(){
  await carga('xlsx');const F=flash(),[y]=ymd(),W=XLSX.utils.book_new(),hoja=(n,a)=>XLSX.utils.book_append_sheet(W,Object.assign(XLSX.utils.aoa_to_sheet(a),{'!cols':[{wch:28}]}),n),x=guardado(S.fecha)||{};
- hoja('Daily Flash',[['Daily Flash correspondiente al '+largo(S.fecha)],[''+FLASH_CONFIG.hotel+'','BY-CN-FR-001'],[],['','Hoy','','','','','Mes a la fecha','','','','','Año a la fecha'],['Concepto',...[0,1,2].flatMap(()=>['Real','Presupuesto','VAR','Año anterior','VAR'])],...FILAS.map(f=>f.length===1?[f[0]]:[f[1],...[0,1,2].flatMap(i=>celdas(F,f[0],i))]),[],['','Hoy','Mes','Año'],...CHI.flatMap(([t,r])=>[[t],...r.map(([k,n])=>[n,...F.R[k]])]),[],['Pronóstico','Hoy','Mañana','P. mañana'],['Hab. ocupadas',x.p1,x.p2,x.p3],...['hab','eve'].flatMap(k=>x[k]?.length?[[],[k==='hab'?'Cortesías y usos casa':'Eventos del día'],DET[k].map(c=>c[1]),...x[k].map(o=>DET[k].map(c=>o[c[0]]??''))]:[]),[],['Observaciones',x.obs||'']]);
+ hoja('Daily Flash',[['Daily Flash correspondiente al '+largo(S.fecha)],[FLASH_CONFIG.hotel,FLASH_CONFIG.formato||'',FLASH_CONFIG.direccion||''],[],['','Hoy','','','','','Mes a la fecha','','','','','Año a la fecha'],['Concepto',...[0,1,2].flatMap(()=>['Real','Presupuesto','VAR','Año anterior','VAR'])],...FILAS.map(f=>f.length===1?[f[0]]:[f[1],...[0,1,2].flatMap(i=>celdas(F,f[0],i))]),[],['','Hoy','Mes','Año'],...CHI.flatMap(([t,r])=>[[t],...r.map(([k,n])=>[n,...F.R[k]])]),[],['Pronóstico','Hoy','Mañana','P. mañana'],['Hab. ocupadas',x.p1,x.p2,x.p3],...['hab','eve'].flatMap(k=>x[k]?.length?[[],[k==='hab'?'Cortesías y usos casa':'Eventos del día'],DET[k].map(c=>c[1]),...x[k].map(o=>DET[k].map(c=>o[c[0]]??''))]:[]),[],['Observaciones',x.obs||'']]);
  for(const[n,a]of[['Real '+y,y],['Año Ant. '+(y-1),y-1]]){const c=[];for(let m=1;m<=12;m++){const D=S.db[mesId(a,m)]?.dias||{};for(let d=1;d<=Math.max(diasMes(a,m),...Object.keys(D).map(Number));d++)c.push([m,d,D[d]])}
   hoja(n,[['Mes',...c.map(q=>MESES[q[0]-1])],['Día',...c.map(q=>q[1])],...CAMPOS.map(k=>[k.n,...c.map(q=>q[2]?.[k.k]??null)])])}
  hoja('Presupuesto '+y,[['Concepto',...MESES],...PC5.map(c=>[c[1],...(S.pp[y]?.[c[0]]||[])])]);
  return['Daily Flash demo '+S.fecha+'.xlsx',new Blob([XLSX.write(W,{type:'array',bookType:'xlsx'})])];
 }
 /* ---------- general ---------- */
+// datos del hotel: salen de config.js; lo que no esté ahí no se muestra
+{const C=FLASH_CONFIG;$('mhotel').textContent=C.hotel;$('plogo').alt='Logos de '+C.hotel;
+ for(const[i,f]of[['mlogo',C.logoHotel],['plogo',C.logos]])if(f){$(i).src=f;$(i).hidden=false}
+ $('pinfo').innerHTML=`<p><b>${e(C.hotel)}</b></p>${C.direccion||C.telefono?`<p>${e([C.direccion,C.telefono&&'Tel. '+C.telefono].filter(Boolean).join('. '))}</p>`:''}<p>${e([C.habitaciones+' habitaciones',C.codigo&&'código '+C.codigo,C.formato&&'formato '+C.formato].filter(Boolean).join(', '))}</p>`}
 function pinta(){
  if(!S.listo)return;const v=vista();document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+v;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});for(const q of VISTAS)$('v-'+q).hidden=q!==v;$('dia').hidden=v!=='flash'&&v!=='captura';abreCal(0);
  cabeza();const sel=(id,l,x)=>{const o=$(id),c=o.value||x;o.innerHTML=l.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');o.value=c},[y,m]=ymd();
