@@ -107,7 +107,9 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;f
  <div class="scroll"><table id="th"></table></div>
 </section>
 <section id="v-presupuesto" hidden>
- <div class="row sp" style="margin-bottom:6px"><h1>Presupuesto mensual</h1><div class="row"><select id="py" aria-label="Año del presupuesto"></select><button class="b" id="pcop">Copiar del año anterior</button><button class="b p" id="pg">Guardar presupuesto</button></div></div>
+ <div class="row sp" style="margin-bottom:6px"><h1>Presupuesto mensual</h1><div class="row"><select id="py" aria-label="Año del presupuesto"></select><button class="b" id="ped">Editar presupuesto</button><button class="b" id="pcop">Copiar del año anterior</button><button class="b" id="pcan">Cancelar</button><button class="b p" id="pg">Guardar presupuesto</button></div></div>
+ <p id="pest" class="est" style="margin:0 0 10px"></p>
+ <form id="pcl" class="aviso row" style="margin-bottom:16px" hidden><label for="clave"><b>Clave para editar el presupuesto</b></label><input type="password" id="clave" autocomplete="off" style="width:220px"><button class="b p">Entrar</button><button type="button" class="b" id="pclx">Cancelar</button><span id="pcla" class="sm" style="flex-basis:100%"></span></form>
  <p class="mut sm" style="margin-bottom:16px">El Flash divide cada mes entre sus días. Ocupación y tarifa se calculan solas, para detectar errores de captura.</p>
  <div class="scroll"><table class="det" id="tp"></table></div>
 </section>

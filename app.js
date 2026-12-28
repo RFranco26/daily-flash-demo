@@ -2,7 +2,7 @@
 {
 const $=i=>document.getElementById(i),{MESES,CAMPOS,KEYS,mesId,diasMes}=DF;
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const S={db:{},pp:{},cod:{},H:FLASH_CONFIG.habitaciones,fecha:null,per:1,dr:{},rep:{},ppd:{},listo:0};
+const S={db:{},pp:{},cod:{},H:FLASH_CONFIG.habitaciones,fecha:null,per:1,dr:{},rep:{},ppd:{},edp:0,listo:0};
 let base=null,dl=null,ocupado=false,reloj;
 const ymd=()=>S.fecha.split('-').map(Number);
 const N=(n,d=0)=>n==null||!isFinite(n)?'–':n.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -137,8 +137,14 @@ function pintaHist(){
 /* ---------- presupuesto ---------- */
 const PC5=[['pag','Hab. pagando'],['ing','Ingreso hotel ($)'],['evi','Eventos ingreso ($)'],['pax','Eventos PAX'],['otr','Otros ingresos ($)']];
 const ppDe=y=>S.ppd[y]||S.pp[y]||{};
-function pintaPp(){const y=+$('py').value,p=ppDe(y);
- $('tp').innerHTML='<thead><tr><th>Mes</th>'+PC5.map(c=>`<th style="text-align:right">${c[1]}</th>`).join('')+'<th style="text-align:right">Ocupación</th><th style="text-align:right">Tarifa</th></tr></thead><tbody>'+MESES.map((m,i)=>`<tr><td class="name">${m}</td>${PC5.map(c=>`<td><input style="text-align:right" inputmode="decimal" data-pp="${c[0]}" data-i="${i}" aria-label="${c[1]} ${m}" value="${p[c[0]]?.[i]==null?'':N(p[c[0]][i],Number.isInteger(p[c[0]][i])?0:2)}"></td>`).join('')}<td data-o="${i}"></td><td data-a="${i}"></td></tr>`).join('')+'<tr id="ppt"></tr></tbody>';totPp()}
+let clave=null,trasClave=null,quieto; // la clave vive solo en memoria y se olvida al guardar, cancelar o tras 10 minutos
+const conClave=()=>!!FlashAPI.clavePpto;
+const olvida=()=>{clave=null;clearTimeout(quieto)},cuenta=()=>{clearTimeout(quieto);if(S.edp)quieto=setTimeout(()=>{olvida();if(!Object.keys(S.ppd).length){S.edp=0;if(vista()==='presupuesto')pintaPp()}},600000)};
+function pideClave(f){trasClave=f;$('pcl').hidden=false;$('clave').value='';$('pcla').textContent=FlashAPI.pistaClave||'';$('clave').focus()}
+function cierraClave(){$('pcl').hidden=true;$('clave').value='';trasClave=null}
+function pintaPp(){const y=+$('py').value,p=ppDe(y),ed=S.edp,v=n=>n==null?'':N(n,Number.isInteger(n)?0:2);
+ $('ped').hidden=ed;for(const i of['pcop','pcan','pg'])$(i).hidden=!ed;$('pest').textContent=ed?'Editando. Los cambios se aplican al guardar.':'Protegido, solo lectura';$('pest').classList.toggle('no',!!ed);
+ $('tp').innerHTML='<thead><tr><th>Mes</th>'+PC5.map(c=>`<th style="text-align:right">${c[1]}</th>`).join('')+'<th style="text-align:right">Ocupación</th><th style="text-align:right">Tarifa</th></tr></thead><tbody>'+MESES.map((m,i)=>`<tr><td class="name">${m}</td>${PC5.map(c=>ed?`<td><input style="text-align:right" inputmode="decimal" data-pp="${c[0]}" data-i="${i}" aria-label="${c[1]} ${m}" value="${v(p[c[0]]?.[i])}"></td>`:`<td style="padding:10px 6px">${v(p[c[0]]?.[i])||'–'}</td>`).join('')}<td data-o="${i}"></td><td data-a="${i}"></td></tr>`).join('')+'<tr id="ppt"></tr></tbody>';totPp()}
 function totPp(){const y=+$('py').value,p=ppDe(y),s=k=>(p[k]||[]).reduce((a,b)=>a+(+b||0),0),o=(h,n)=>h?PC(h/S.H/n):'–',t=(g,h)=>g&&h?'$'+N(g/h):'–';
  MESES.forEach((_,i)=>{document.querySelector(`[data-o="${i}"]`).textContent=o(p.pag?.[i],diasMes(y,i+1));document.querySelector(`[data-a="${i}"]`).textContent=t(p.ing?.[i],p.pag?.[i])});
  $('ppt').innerHTML='<td class="name"><b>Total</b></td>'+PC5.map(c=>`<td><b>${N(s(c[0]))}</b></td>`).join('')+`<td><b>${o(s('pag'),DF.diaAnio(y,12,31))}</b></td><td><b>${t(s('ing'),s('pag'))}</b></td>`;$('pg').disabled=!S.ppd[y];$('pcop').disabled=!S.pp[y-1]}
@@ -179,7 +185,7 @@ function pinta(){
  if(v==='flash')pintaFlash();if(v==='captura')pintaCaptura();if(v==='historico')pintaHist();if(v==='presupuesto')pintaPp();
 }
 const ir=(s,cap)=>{if(!s)return;S.fecha=s;const[y,m]=ymd();$('hy').value=y;$('hm').value=m;if(cap&&vista()!=='captura')location.hash='captura';else pinta()};
-addEventListener('hashchange',()=>{pinta();scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(S.edp&&!Object.keys(S.ppd).length){S.edp=0;olvida()}cierraClave();pinta();scrollTo(0,0)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset;
  if(t.d){const y=scrollY;ir(t.d,t.ir);if(!t.ir)scrollTo(0,y)}else if(t.p){S.per=+t.p;pinta()}
  else if(t.add){const r=[...(valor(S.fecha)[t.add]||[])];r.push(t.add==='hab'?{uc:'C'}:{no:r.length+1});poner(t.add,r);detalle(t.add);vivo();$('d-'+t.add).querySelector('tr:last-child input').focus()}
@@ -197,7 +203,7 @@ document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;
   poner(d.k,n);if(d.k==='pag'||d.k==='ext'){origen(S.fecha);const x=valor(S.fecha);$('c-nac').value=x.nac==null?'':N(x.nac)}limpia(S.fecha);vivo()}
  else if(d.t){const r=(valor(S.fecha)[d.t]||[]).map(o=>({...o}));r[+d.i][d.c]=t.value;poner(d.t,r);if(d.c==='pax')sumaPax(r);vivo()}
  else if(t.id==='obs'){poner('obs',t.value);vivo()}
- else if(d.pp){const n=aNum(t.value),y=+$('py').value;if(Number.isNaN(n))return di('Escribe solo números.',1);const p=S.ppd[y]??=structuredClone(S.pp[y]||{});(p[d.pp]??=Array(12).fill(null))[+d.i]=n;totPp()}});
+ else if(d.pp){const n=aNum(t.value),y=+$('py').value;if(Number.isNaN(n))return di('Escribe solo números.',1);const p=S.ppd[y]??=structuredClone(S.pp[y]||{});(p[d.pp]??=Array(12).fill(null))[+d.i]=n;totPp();cuenta()}});
 document.addEventListener('change',async ev=>{const t=ev.target;
  if(t.id==='fecha')ir(t.value);else if(t.id==='hy'||t.id==='hm')pintaHist();else if(t.id==='py')pintaPp();
  else if(t.id==='file'){const f=[...t.files];t.value='';if(f.length)lee(f)}
@@ -206,10 +212,17 @@ $('ant').onclick=()=>ir(DF.suma1(S.fecha,-1));$('sig').onclick=()=>ir(DF.suma1(S
 $('guarda').onclick=()=>guarda([S.fecha]);$('desc').onclick=()=>{delete S.dr[S.fecha];delete S.rep[S.fecha];pintaCaptura();di('Cambios descartados.')};
 $('pdf').onclick=()=>baja(aPDF);$('xls').onclick=()=>baja(aXLS);
 $('pcop').onclick=()=>{const y=+$('py').value;S.ppd[y]=structuredClone(S.pp[y-1]);pintaPp()};
-$('pg').onclick=async()=>{const y=+$('py').value;if(!base)return di('Sin conexión con la base de datos.',1);$('pg').disabled=true;try{await base.doc('presupuesto/'+y).set(S.ppd[y]);S.pp[y]=S.ppd[y];delete S.ppd[y];di('Presupuesto '+y+' guardado.');pinta()}catch(x){di('No se guardó el presupuesto. Intenta de nuevo.',1);$('pg').disabled=false}};
+const abre=()=>{S.edp=1;cuenta();pintaPp()};
+$('ped').onclick=()=>conClave()?pideClave(abre):abre();
+$('pcan').onclick=()=>{S.ppd={};S.edp=0;olvida();cierraClave();pintaPp()};$('pclx').onclick=cierraClave;
+$('pcl').onsubmit=async ev=>{ev.preventDefault();const c=$('clave').value;if(!c)return;try{await FlashAPI.entraPpto(c);clave=c;const f=trasClave;cierraClave();f?.()}catch(x){$('clave').value='';$('pcla').textContent=x.message;$('clave').focus()}};
+$('pg').onclick=async()=>{const y=+$('py').value;if(!S.ppd[y])return;if(!base)return di('Sin conexión con la base de datos.',1);if(conClave()&&!clave)return pideClave(()=>$('pg').onclick());
+ $('pg').disabled=true;try{if(conClave())await FlashAPI.guardaPpto(y,S.ppd[y],clave);else await base.doc('presupuesto/'+y).set(S.ppd[y]);S.pp[y]=S.ppd[y];delete S.ppd[y];if(!Object.keys(S.ppd).length){S.edp=0;olvida()}di('Presupuesto '+y+' guardado'+(S.edp?'.':' y protegido de nuevo.'));pinta()}
+ catch(x){if(x.code==='clave')olvida();di('No se guardó el presupuesto. '+(x.code==='clave'?x.message:x.code==='invalid_argument'?'Solo el dueño y los editores pueden cambiarlo.':'Intenta de nuevo.'),1);$('pg').disabled=false}};
+for(const n of['dragover','drop'])addEventListener(n,ev=>{if(ev.target.closest?.('#drop'))return;ev.preventDefault();if(ev.dataTransfer)ev.dataTransfer.dropEffect='none';if(n==='drop')di('Los reportes se suben solo en Captura.',1)}); // fuera del recuadro no se recibe nada
 const dz=$('drop');for(const n of['dragover','dragleave','drop'])dz.addEventListener(n,ev=>{ev.preventDefault();dz.classList.toggle('over',n==='dragover');if(n==='drop'&&ev.dataTransfer.files.length)lee([...ev.dataTransfer.files])});
 async function arranca(prev){
- if(prev?.dr){S.dr=prev.dr;S.rep=prev.rep||{};S.ppd=prev.ppd||{};S.fecha=prev.fecha;S.per=prev.per??1}
+ if(prev?.dr){S.dr=prev.dr;S.rep=prev.rep||{};S.ppd=prev.ppd||{};S.fecha=prev.fecha;S.per=prev.per??1;S.edp=Object.keys(S.ppd).length?1:0}
  const lento=setTimeout(()=>{$('estado').textContent='Todavía no responde la base de datos. Sigo intentando…'},10000);
  dl=FlashAPI.descargas;base=await FlashAPI.abrir();
  if(!base){clearTimeout(lento);$('estado').textContent=FlashAPI.sinDatos||'No responde el servidor del Daily Flash. Recarga la página; si sigue igual, avisa a Sistemas.';return}

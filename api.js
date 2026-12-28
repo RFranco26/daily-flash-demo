@@ -56,6 +56,10 @@
   document.getElementById("d-ej").onclick = ejemplo;
   document.getElementById("d-re").onclick = () => { datos = inventa(); try { localStorage.removeItem(CLAVE); } catch (e) { /* nada */ } avisa(); };
   window.FlashAPI = {
+    clavePpto: true,
+    pistaClave: "En esta demostración la clave es 1234. En la instalación real la valida el servidor.",
+    async entraPpto(c) { if (c !== "1234") throw new Error("Clave incorrecta. En esta demostración es 1234."); },
+    guardaPpto: (y, datos) => escribe("presupuesto/" + y, datos),
     abrir: async () => ({
       doc: ruta => ({ get: async () => ({ exists: true }), update: b => escribe(ruta, b), set: b => escribe(ruta, b) }),
       collection: c => ({ onSnapshot(f) { oyentes.push([c, f]); setTimeout(avisa); } })
