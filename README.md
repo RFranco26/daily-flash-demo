@@ -5,7 +5,7 @@ Reporte diario de un hotel: ocupación, tarifa e ingresos contra presupuesto y a
 **Los datos son inventados** y lo que se guarda queda en el navegador de quien la abre.
 
 - **Flash:** hoy, mes y año a la fecha; descarga en PDF y Excel.
-- **Captura:** lee los reportes, indica cuál falta, revisa el cuadre de habitaciones, bloquea los datos que vienen de un reporte y pide confirmar antes de reemplazar uno guardado.
+- **Captura:** lee los reportes, indica cuál falta, revisa el cuadre de habitaciones, bloquea los datos del día (solo entran con el reporte o a mano con clave) y pide confirmar antes de reemplazar uno guardado.
 - **Histórico:** cada mes día por día y lista de días por revisar.
 - **Presupuesto:** cifras mensuales, protegidas con clave.
 

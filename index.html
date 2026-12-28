@@ -3,124 +3,154 @@
 <meta name="robots" content="noindex">
 <title>Daily Flash · Demostración</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1017);--ink:light-dark(#12141c,#eceef5);--mut:light-dark(#575b69,#a6abbd);--line:light-dark(#dfe1e7,#2a2e3d);--soft:light-dark(#f4f5f8,#171a25);--blue:light-dark(#1d2bd8,#98a2ff);--fill:light-dark(#1d2bd8,#3c49e6);--top:light-dark(#1d2bd8,#161b52);--bar:light-dark(#aab1f5,#4b54a8);--good:light-dark(#0b7043,#62d6a0);--bad:light-dark(#b3201a,#ff968d);--warn:light-dark(#fff2d1,#372c10);--amb:light-dark(#c26a00,#ffb347)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding:80px 0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:650;letter-spacing:-.015em}h2{font-size:20px;line-height:1.2;font-weight:650;letter-spacing:-.01em}h3{font-size:16px;font-weight:650}
-.w{max-width:1280px;margin:auto;padding-inline:clamp(16px,3.4vw,36px)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.mut{color:var(--mut)}.sm{font-size:14px}
+/* Letra: Archivo, © 2020 The Archivo Project Authors, licencia SIL OFL 1.1. Se usa angosta en tablas y ancha en títulos. */
+@font-face{font-family:Archivo;src:url(letra.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#090e2a);--ink:light-dark(#0f1738,#eceffc);--mut:light-dark(#545d80,#a7b0d6);--line:light-dark(#dce1f0,#242e60);--soft:light-dark(#f1f4fb,#121a42);--ctl:light-dark(#8089a8,#6470a8);
+--blue:light-dark(#2237d4,#9dacff);--fill:light-dark(#2237d4,#4559f2);--good:light-dark(#0b7043,#62d6a4);--bad:light-dark(#b3201a,#ff9f95);--amb:light-dark(#a85200,#ffb266);--warn:light-dark(#fff1de,#3a2a22);
+--luz:#f3b93f;--bar:#5d70dc}
+/* La franja de noche se ve igual en modo claro y oscuro */
+.noche{--bg:#0d1645;--ink:#f3f5ff;--mut:#aeb8e2;--line:#2b377a;--soft:#17225c;--ctl:#6f7cc0;--blue:#b4c0ff;--fill:#4d61f5;--good:#6be0ad;--bad:#ffaaa1;--amb:#ffbe7d;--warn:#3d2f3a;color-scheme:dark;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding:76px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}h1{font-size:clamp(21px,2vw,27px);line-height:1.15;font-weight:700;font-stretch:110%;letter-spacing:-.01em}h2{font-size:17px;line-height:1.25;font-weight:680;font-stretch:104%}h3{font-size:15px;font-weight:650}
+.w{max-width:1400px;margin:auto;padding-inline:clamp(16px,2.6vw,36px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}.mut{color:var(--mut)}.sm{font-size:13.5px}.good{color:var(--good)}.bad{color:var(--bad)}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--blue)}
-.b,select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px}.b:hover{background:var(--soft)}
-.b.p{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}.b.p:hover{filter:brightness(1.1)}.b:disabled{opacity:.45;cursor:default}
-.lk{border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:44px}
-input,select,textarea{border-color:light-dark(#8b90a0,#5d6377)}
+.b,select,input,textarea{min-height:40px;border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:6px 14px}.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;white-space:nowrap}.b:hover{background:var(--soft)}
+.b.p{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:650}.b.p:hover{filter:brightness(1.12)}.b:disabled{opacity:.5;cursor:default;filter:none}
+.lk{border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:4px 0;min-height:32px;text-align:left}
+input,select,textarea{border-color:var(--ctl)}option{background:var(--bg);color:var(--ink)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--soft);max-width:100%;overflow-x:auto}.seg button{border:0;background:none;border-radius:7px;min-height:40px;padding:6px 16px;white-space:nowrap}.seg .on{background:var(--bg);font-weight:600;box-shadow:0 1px 3px #0003}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
-th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:500;color:var(--mut);font-size:14px}th:first-child,td:first-child{text-align:left;padding-left:0}
-.aviso{background:var(--warn);border-radius:8px;padding:12px 16px}.good{color:var(--good)}.bad{color:var(--bad)}
-section{padding-block:22px 64px}
-@media(max-width:640px){table{font-size:14px}th,td{padding:9px 7px}.scroll .name{position:sticky;left:0;background:var(--bg);z-index:1}}
+.est{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--mut)}.est::before{content:"";flex:none;width:9px;height:9px;border-radius:9px;background:var(--good)}.est.no::before{background:none;border:2px solid var(--amb)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:3px;max-width:100%;overflow-x:auto}.seg button{border:0;background:none;border-radius:5px;min-height:32px;padding:4px 14px;white-space:nowrap;color:var(--mut)}.seg button:hover{color:var(--ink)}.seg .on{background:var(--ink);color:var(--bg);font-weight:650}.seg .on:hover{color:var(--bg)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-stretch:94%}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:500;color:var(--mut);font-size:13.5px}th:first-child,td:first-child{text-align:left;padding-left:0}
+.aviso{background:var(--warn);border-radius:8px;padding:11px 15px}
+.cab{padding-block:15px 16px}#lote:empty{display:none}.cab>.w>.row:first-child{gap:12px 24px}
+@media(pointer:coarse){.b,select,input,textarea,.lk{min-height:44px}.seg button{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>#demo{background:var(--warn);font-size:14px}#demo .w{padding-block:6px}</style>
-<div id="demo"><div class="w row sp"><span><b>Demostración con datos inventados.</b> Lo que guardes queda solo en este navegador.</span><div class="row"><button class="b" id="d-ej">Probar un reporte de ejemplo</button><button class="b" id="d-re">Reiniciar demo</button></div></div></div>
+<style>#demo{background:var(--luz);color:#1c1300;font-size:14px}#demo .w{padding-block:5px}#demo .lk{color:inherit;font-weight:650}</style>
+<div id="demo"><div class="w row sp"><span><b>Demostración con datos inventados.</b> Lo que guardes queda solo en este navegador.</span><div class="row"><button class="lk" id="d-ej" style="margin-right:12px">Probar un reporte de ejemplo</button><button class="lk" id="d-re">Reiniciar demo</button></div></div></div>
 <style>
-header{background:var(--top);color:#fff;position:sticky;top:0;z-index:5}header .w{display:flex;gap:4px 28px;align-items:center;flex-wrap:wrap}
-header b{font-size:18px;letter-spacing:-.01em;padding-block:12px}nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
-nav a{color:#dfe2ff;text-decoration:none;padding:16px 14px 13px;border-bottom:3px solid transparent;white-space:nowrap}nav a:hover{color:#fff}nav a.on{color:#fff;font-weight:600;border-color:#fff}header :focus-visible{outline-color:#fff;outline-offset:-3px}
-nav i{font-style:normal;font-size:13px;font-weight:600;background:#ffd27a;color:#2b1a00;border-radius:99px;padding:1px 8px;margin-left:6px}
-#dia{padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}#dia .b{padding:8px 15px}#dia input{width:158px}
-.est{display:inline-flex;align-items:center;gap:7px;font-size:14px;margin-top:4px;color:var(--mut)}.est::before{content:"";width:9px;height:9px;border-radius:9px;background:var(--good)}.est.no::before{background:var(--amb)}
-@media(max-width:640px){header b{padding:10px 0 0;width:100%}nav{margin:0 -8px;width:calc(100% + 16px)}nav a{padding:10px 9px 9px;font-size:15px}#dia .row{width:100%}#dia input{flex:1}}
+#top{position:sticky;top:0;z-index:7;border-bottom:1px solid var(--line)}#top .w{display:flex;gap:0 26px;align-items:center;min-height:56px}
+#top b{font-size:17px;font-weight:750;font-stretch:116%;white-space:nowrap}nav{display:flex;gap:2px;align-self:stretch;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;color:var(--mut);text-decoration:none;padding:3px 13px 0;border-bottom:3px solid transparent;white-space:nowrap}nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);font-weight:650;border-color:var(--luz)}nav :focus-visible{outline-offset:-3px}
+nav i{font-style:normal;font-size:12.5px;font-weight:650;background:var(--amb);color:#2b1500;border-radius:99px;padding:0 7px;margin-left:7px}
+#dia{margin-left:auto;display:flex;gap:4px;position:relative}#dia>.b{min-height:38px;padding:4px 13px}#cal{min-width:172px;font-variant-numeric:tabular-nums}#cal::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#calp{position:absolute;right:0;top:calc(100% + 8px);width:326px;padding:14px;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 50px #0009}
+#calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:10px 0;text-align:center;font-variant-numeric:tabular-nums}#calg span{font-size:12.5px;color:var(--mut);padding:4px 0}
+#calg button{position:relative;height:39px;border:1px solid transparent;border-radius:6px;background:none;padding:0 0 7px}#calg button:hover:enabled{background:var(--soft)}#calg button::after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:var(--good)}
+#calg .inc::after{background:var(--amb)}#calg .fal{border:1px dashed var(--ctl)}#calg .aun::after,#calg .fal::after,#calg button:disabled::after{display:none}#calg button:disabled{opacity:.38;cursor:default}#calg .on,#calg .on:hover:enabled{background:var(--luz);color:#1c1300;font-weight:700}#calg .on::after{background:#1c1300}
+.cley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut)}.cley span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--good)}.cley .inc::before{background:var(--amb)}.cley .fal::before{height:10px;background:none;border:1px dashed var(--ctl);vertical-align:-1px}
+@media(max-width:820px){#top .w{flex-wrap:wrap;padding-top:8px}nav{order:3;width:100%;height:42px}nav a{padding-inline:9px;flex:1 0 auto;justify-content:center}#cal{min-width:0}}
+@media(max-width:400px){#calp{width:calc(100vw - 32px)}nav a{padding-inline:5px;font-stretch:88%}#dia>.b{padding-inline:10px}}
 </style>
-<header><div class="w"><b>Daily Flash</b><nav aria-label="Secciones"><a href="#flash">Flash</a><a href="#captura">Captura</a><a href="#historico">Histórico<i id="npend" hidden></i></a><a href="#presupuesto">Presupuesto</a></nav></div></header>
-<main class="w">
-<p id="estado" class="aviso" style="margin-top:20px">Cargando la información…</p>
-<div id="dia" hidden><div><h1 id="tit"></h1><span id="chip" class="est"></span></div>
- <div class="row"><button class="b" id="ant" aria-label="Día anterior">‹</button><input type="date" id="fecha" aria-label="Elegir fecha"><button class="b" id="sig" aria-label="Día siguiente">›</button></div></div>
+<header id="top" class="noche"><div class="w"><b>Daily Flash</b><nav aria-label="Secciones"><a href="#flash">Flash</a><a href="#captura">Captura</a><a href="#historico">Histórico<i id="npend" hidden></i></a><a href="#presupuesto">Presupuesto</a></nav>
+<div id="dia" hidden><button class="b" id="ant" aria-label="Día anterior" title="Día anterior (flecha izquierda)">‹</button><button class="b" id="cal" aria-haspopup="dialog" aria-expanded="false"></button><button class="b" id="sig" aria-label="Día siguiente" title="Día siguiente (flecha derecha)">›</button>
+ <div id="calp" class="noche" role="dialog" aria-label="Elegir día" hidden><div class="row sp"><button class="b" data-cm="-1" aria-label="Mes anterior">‹</button><h2 id="calt"></h2><button class="b" data-cm="1" aria-label="Mes siguiente">›</button></div><div id="calg"></div><div class="cley"><span>Completo</span><span class="inc">Faltan datos</span><span class="fal">Sin capturar</span></div>
+  <div class="row sp" style="margin-top:12px"><label for="fecha" class="sm">Ir a la fecha</label><input type="date" id="fecha" style="width:160px"></div></div></div></div></header>
+<main>
+<p id="estado" class="aviso w" style="margin-top:20px">Cargando la información…</p>
 
 <style>
-#frase{font-size:clamp(19px,2.1vw,24px);line-height:1.3;max-width:34em;margin:20px 0 22px;letter-spacing:-.01em}
-#kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}#kp>div{padding:16px 20px;border-left:1px solid var(--line)}#kp>div:first-child{border:0;padding-left:0}
-#kp strong{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.15;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}#kp dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}#kp dt{color:var(--mut)}#kp dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-#bars{display:flex;gap:3px;height:150px;margin-top:10px;border-top:1px dashed var(--line)}
-#bars button{flex:1;border:0;background:none;padding:0;position:relative;font-size:13px;color:var(--mut)}#bars i{position:absolute;inset:auto 0 22px;background:var(--bar);border-radius:3px 3px 0 0}#bars button:hover i{background:var(--blue)}#bars .on i{background:var(--fill)}#bars .on em{color:var(--ink);font-weight:700}
-#bars u{position:absolute;left:0;right:0;height:3px;background:var(--amb)}#bars em{position:absolute;inset:auto 0 0;font-style:normal;line-height:20px}#bars .fal i{top:0;background:none;border:1px dashed var(--mut);opacity:.55}
-.ley{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mut);margin-top:6px}.ley span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;background:var(--bar);vertical-align:-1px}.ley .a::before{height:3px;background:var(--amb);vertical-align:4px}.ley .fs::before{background:none;border:1px dashed var(--mut)}
-#tf .sec td{font-weight:650;padding-top:22px;border-bottom:1px solid var(--ink)}#tf .r{font-weight:650}#tf .a{color:var(--mut)}#tf .tot td{font-weight:650;background:var(--soft)}#tf .tot td:first-child{padding-left:0}#tf .ini{border-left:1px solid var(--line)}#tf .g th{text-align:center;color:var(--ink);font-weight:650}
-#tf.t3{font-size:13px}#tf.t3 td,#tf.t3 th{padding:7px 3px;font-size:13px}#tf.t3 .name{padding-left:0}
-.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:40px}.dos th:first-child{color:var(--ink);font-weight:650;font-size:16px}
-@media(max-width:900px){#kp{grid-template-columns:1fr 1fr}#kp>div{border:0;padding:14px 12px 14px 0}#kp>div:nth-child(n+3){border-top:1px solid var(--line)}.dos{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){#bars{gap:2px}#bars button:not(.on):not(.lab) em{display:none}#tf:not(.t3) .pc,#tf:not(.t3) .a{display:none}#tf:not(.t3) td,#tf:not(.t3) th{padding-inline:3px;font-size:13.5px}#tf .name{white-space:normal}#kp dl{font-size:13px;column-gap:6px}#kp>div:nth-child(even){padding-right:0}#tf .name{padding-left:0!important}}
+.ba{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#frase{font-size:16.5px;color:var(--mut)}#frase b{font-weight:650;color:var(--ink)}
+#hero{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:20px clamp(24px,3.4vw,52px);margin-top:14px;align-items:end}
+.fach svg{display:block;width:100%;height:auto}.fach p{margin-top:9px;line-height:1.3}.fach p b{font-size:19px;font-weight:700;font-stretch:108%}
+.ley{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13px;color:var(--mut)}.ley s{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;text-decoration:none}.ley b{color:var(--ink);font-weight:650}
+#kp{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px 22px}#kp strong{display:block;font-size:clamp(23px,2.25vw,31px);line-height:1.15;font-weight:700;font-stretch:104%;letter-spacing:-.015em;font-variant-numeric:tabular-nums}#kp p{font-size:13.5px;color:var(--mut);white-space:nowrap}#kp p b{font-weight:650;font-variant-numeric:tabular-nums}
+#bars{display:flex;gap:3px;height:118px;margin:20px 0 8px;position:relative;border-top:1px solid var(--line)}
+#bars button{flex:1;border:0;background:none;padding:0;position:relative;font-size:12.5px;color:var(--mut)}#bars i{position:absolute;inset:auto 0 20px;background:var(--bar);border-radius:3px 3px 0 0}#bars button:hover i{filter:brightness(1.25)}#bars .on i{background:var(--luz)}#bars .on em{color:var(--ink);font-weight:750}
+#bars u{position:absolute;left:0;right:0;height:2px;background:#fff;box-shadow:0 0 0 1px var(--bg)}#bars em{position:absolute;inset:auto 0 0;font-style:normal;line-height:18px}#bars .fal i{top:0;background:none;border:1px dashed var(--ctl);border-bottom:0;opacity:.6}
+#bars hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:1px dashed var(--amb);pointer-events:none}
+.ley .a::before,.ley .pp::before{content:"";display:inline-block;width:14px;height:2px;background:#fff;margin-right:6px;vertical-align:4px}.ley .pp::before{background:none;height:0;border-top:1px dashed var(--amb)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#0f1738;border-radius:7px;padding:7px 11px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 22px #0007;white-space:pre-line;font-variant-numeric:tabular-nums}
+#tf .sec td{font-weight:680;font-stretch:104%;padding-top:18px;border-bottom-color:var(--ctl)}#tf .r{font-weight:650}#tf .a{color:var(--mut)}#tf .tot td{font-weight:700;background:var(--soft)}#tf .tot td:first-child{padding-left:0}#tf .ini{border-left:1px solid var(--line)}#tf .g th{text-align:center;color:var(--ink);font-weight:650}
+#tf tbody tr:not(.sec):hover td{background:var(--soft)}#tf .pc{width:150px}.vb{display:inline-block;position:relative;width:72px;height:10px;margin-left:10px;vertical-align:-1px;background:linear-gradient(var(--ctl),var(--ctl)) center/1px 100% no-repeat}.vb i{position:absolute;inset-block:1px;border-radius:2px;background:currentColor;opacity:.75}
+#tf.t3{font-stretch:84%;font-size:14px}#tf.t3 td,#tf.t3 th{padding:7px 4px}#tf.t3 .name{padding-left:0}
+.dos{columns:3 340px;column-gap:44px;margin-top:30px}.dos>div{break-inside:avoid;margin-bottom:26px}.dos th:first-child{color:var(--ink);font-weight:680;font-stretch:104%;font-size:15.5px}.dos td,.dos th{padding-block:6px}
+@media(max-width:1180px){.vb{display:none}#tf .pc{width:auto}}
+@media(max-width:1000px){#kp{grid-template-columns:1fr 1fr}#hero{grid-template-columns:minmax(200px,260px) minmax(0,1fr);align-items:start}#bars button:not(.on):not(.lab) em{display:none}}
+@media(max-width:700px){#hero{grid-template-columns:minmax(0,1fr)}.fach{max-width:320px}#bars{gap:2px}#tf:not(.t3) .pc,#tf:not(.t3) .a{display:none}#tf:not(.t3) td,#tf:not(.t3) th{padding-inline:4px}#tf .name{white-space:normal}.scroll .name{position:sticky;left:0;background:var(--bg);z-index:1}}
 </style>
 <section id="v-flash" hidden>
- <div class="row sp"><div class="seg" role="group" aria-label="Periodo"><button data-p="0">Hoy</button><button data-p="1">Mes</button><button data-p="2">Año</button><button data-p="3">Comparar los tres</button></div>
- <div class="row"><button class="b" id="pdf">Descargar PDF</button><button class="b" id="xls">Descargar Excel</button></div></div>
- <div id="falta" class="aviso row sp" style="margin-top:18px" hidden><span></span><button class="b p" id="ircap">Capturar este día</button></div>
- <p id="frase"></p><div id="kp"></div>
- <h2 style="margin-top:34px">Ocupación del mes</h2><div id="bars"></div>
- <div class="ley"><span>Este año</span><span class="a">Año anterior</span><span class="fs">Sin capturar</span></div>
- <h2 style="margin:38px 0 6px">Detalle</h2><div class="scroll"><table id="tf"></table></div>
- <div class="dos" id="est"></div><div id="adi"></div>
+ <div class="noche cab"><div class="w">
+  <div class="row sp"><div class="row" style="gap:4px 16px"><h1 class="tit"></h1><span class="est chip"></span></div>
+   <div class="row"><div class="seg" role="group" aria-label="Periodo"><button data-p="0">Hoy</button><button data-p="1">Mes</button><button data-p="2">Año</button><button data-p="3">Comparar los tres</button></div><button class="b" id="pdf" aria-label="Descargar PDF"><svg class="ba" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3L8 10.5 11.5 7M2.5 13.5h11"/></svg>PDF</button><button class="b" id="xls" aria-label="Descargar Excel"><svg class="ba" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3L8 10.5 11.5 7M2.5 13.5h11"/></svg>Excel</button></div></div>
+  <div class="row sp" style="margin-top:6px;gap:2px 20px"><p id="frase"></p><button class="lk sm" data-sinc hidden></button></div>
+  <div id="falta" class="aviso row sp" style="margin-top:14px" hidden><span></span><button class="b p" id="ircap">Capturar este día</button></div>
+  <div id="hero"><figure class="fach" id="fach"></figure>
+   <div><div id="kp"></div><div id="bars"></div><div class="ley"><span><s style="background:var(--luz)"></s>Día elegido</span><span><s style="background:var(--bar)"></s>Habitaciones pagando por noche</span><span class="a">Año anterior</span><span class="pp">Presupuesto diario</span></div></div></div>
+ </div></div>
+ <div class="w" style="padding-block:14px 56px"><div class="scroll"><table id="tf"></table></div><div class="dos" id="est"></div><div id="adi"></div></div>
 </section>
 
 <style>
-#cap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px 48px;align-items:start}
-.paso{padding-block:22px;border-top:1px solid var(--line)}.paso:first-child{border:0;padding-top:4px}.paso>.row:first-child{margin-bottom:10px}
-#drop{border:2px dashed var(--blue);border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}#drop.over{background:var(--soft)}#drop label{display:inline-flex;align-items:center}#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+*{outline:3px solid var(--blue)}
-#reps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}#reps li{display:grid;grid-template-columns:20px 1fr;gap:0 10px}#reps li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--amb);margin-top:4px;grid-row:span 2}#reps li.si::before{background:var(--good);border-color:var(--good)}#reps b{font-weight:600}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-.f{display:grid;grid-template-columns:1fr 128px;gap:2px 12px;align-items:center;padding:6px 0}.f input{text-align:right;width:100%;font-variant-numeric:tabular-nums}.f small{font-size:13px;color:var(--mut);display:block}
-.f.blq input{background:var(--soft);border-color:transparent;cursor:default}.f.vac input{border-color:var(--amb);border-width:2px;background:var(--warn)}.f.ch input{border-color:var(--blue);border-width:2px}
-aside{position:sticky;top:76px;background:var(--soft);border-radius:14px;padding:20px}aside .p{width:100%;min-height:50px;font-size:17px}
-#prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 6px}#prog i{display:block;height:100%;background:var(--good);transition:width .2s}
-#cua{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--line);margin:10px 0 8px}#cuat{display:grid;grid-template-columns:auto 1fr auto;gap:3px 9px;font-size:15px;align-items:center;font-variant-numeric:tabular-nums}#cuat s{width:11px;height:11px;border-radius:3px;text-decoration:none}
-#ale ul,#ale ol{padding-left:18px;margin:0}#ale .aviso{margin-top:14px;font-size:15px}
-.det input,.det select{width:100%;min-width:96px}.det td{padding:4px 6px 4px 0}.det th{text-align:left;padding:4px 6px 4px 0}
-details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:600;min-height:44px}details>div{padding-bottom:20px}#obs{width:100%;min-height:96px}
-@media(max-width:980px){#cap{grid-template-columns:minmax(0,1fr)}aside{position:static}#guarda{position:fixed;left:16px;right:16px;bottom:14px;width:auto;z-index:6;box-shadow:0 6px 24px #0006}#guarda:disabled{display:none}#v-captura{padding-bottom:110px}}
-@media(max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}}
+#cap{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:22px 32px;align-items:start;padding-block:20px 56px}
+#cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px;align-items:start}#k-fa{grid-row:span 2}#mas{grid-column:2/-1}
+.rep{border:1.5px dashed var(--ctl);border-radius:9px;padding:11px 13px;min-height:84px;margin-bottom:6px}.rep h2{font-stretch:88%;font-size:16.5px;letter-spacing:.002em}.rep.si{border:1.5px solid var(--line);background:var(--soft)}.rep p{font-size:13.5px;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}.rep .row{flex-wrap:nowrap}
+.rep h2::before{content:"";display:inline-block;width:11px;height:11px;border:2px solid var(--amb);border-radius:50%;margin-right:8px}.rep.si h2::before{width:6px;height:11px;border:solid var(--good);border-width:0 3px 3px 0;border-radius:0;transform:rotate(42deg);margin:0 12px 2px 3px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:10px;align-items:center;min-height:37px;border-bottom:1px solid var(--line)}.f small{font-size:12.5px;color:var(--mut);display:block;line-height:1.25}.f label{padding:4px 0;font-stretch:95%}#fc .f,#fm .f{grid-template-columns:minmax(0,1fr) 92px;min-height:44px}
+.f input{min-height:32px;padding:3px 9px;text-align:right;width:100%;font-variant-numeric:tabular-nums;font-weight:600}
+.f.blq input{border-color:transparent;background:none;cursor:default}.f.vac input::placeholder{color:var(--amb);opacity:1;font-weight:550}.f:not(.blq).vac input{border-color:var(--amb);background:var(--warn)}.f.ch input{color:var(--blue)}.f.ch small{color:var(--blue)}
+aside{position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;border-radius:12px;padding:16px 18px}aside #guarda{width:100%;min-height:46px;font-size:16px;margin-top:14px}
+#cuat{display:grid;grid-template-columns:auto 1fr auto;gap:0 8px;font-size:14px;align-items:center;font-variant-numeric:tabular-nums;margin-top:12px}#cuat s{width:10px;height:10px;border-radius:2px;text-decoration:none}#cuat hr{grid-column:1/-1;width:100%;margin:3px 0;border:0;border-top:1px solid var(--line)}
+#prog{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin:14px 0 5px}#prog i{display:block;height:100%;background:var(--good);transition:width .2s}
+#ale ul{padding-left:17px}#ale .aviso{margin-top:12px;font-size:14px}
+.det input,.det select{width:100%;min-width:84px}.det td{padding:4px 6px 4px 0}.det th{text-align:left;padding:4px 6px 4px 0}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:11px 0;font-weight:600}details>div{padding-bottom:16px}#obs{width:100%;min-height:88px}
+#soltar{position:fixed;inset:10px;z-index:8;border:3px dashed var(--luz);border-radius:14px;background:#0d1645ee;color:#fff;display:grid;place-content:center;text-align:center;font-size:24px;font-weight:700;pointer-events:none}#soltar span{font-size:16px;font-weight:450;margin-top:6px}
+#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:1180px){#cols{grid-template-columns:repeat(2,minmax(0,1fr))}#k-ma{grid-column:2}#mas{grid-column:1/-1}}
+@media(max-width:980px){#cap{grid-template-columns:minmax(0,1fr);padding-bottom:110px}aside{position:static;max-height:none}aside #guarda{position:fixed;left:16px;right:16px;bottom:14px;width:auto;z-index:6;box-shadow:0 6px 24px #0009}#guarda:disabled{display:none}aside .fach{max-width:300px}}
+@media(pointer:coarse){#arr{display:none}}@media(max-width:640px){#cols{grid-template-columns:minmax(0,1fr)}#k-ma{grid-column:1}#k-fa{grid-row:auto}.rep{min-height:0}}
 </style>
-<section id="v-captura" hidden><div id="lote" class="row" style="margin-bottom:14px"></div><div id="sug"></div>
- <div id="cap"><div>
-  <div class="paso"><div class="row sp"><h2>1. Sube los reportes de HotelKey</h2></div>
-   <div id="drop"><div><b id="dropt"></b><p class="mut sm">En Excel. Puedes soltar varios juntos; el Forecast se aplica al día del Final Audit.</p></div><label class="b p" for="file">Elegir archivos</label><input type="file" id="file" multiple accept=".xlsx"></div><ul id="reps"></ul><div id="cods"></div></div>
-  <div class="paso"><div class="row sp"><h2>2. Completa lo que no trae el reporte</h2><button class="lk sm" id="ceros">Poner en 0 no shows y caminados vacíos</button></div><div class="cols" id="fm"></div></div>
-  <div class="paso"><div class="row sp"><h2>3. Revisa lo que se leyó</h2><button class="lk sm" id="edc"></button></div><p id="edt" class="est" style="margin:-6px 0 10px"></p><div class="cols" id="fa"></div></div>
-  <div><details id="x-hab"><summary></summary><div><div class="scroll"><table class="det" id="d-hab"></table></div><button class="b" data-add="hab">Agregar habitación</button></div></details>
-   <details id="x-eve"><summary></summary><div><div class="scroll"><table class="det" id="d-eve"></table></div><button class="b" data-add="eve">Agregar evento</button></div></details>
+<section id="v-captura" hidden>
+ <div class="noche cab"><div class="w"><div class="row sp"><div class="row" style="gap:4px 16px"><h1 class="tit"></h1><span class="est chip"></span></div>
+  <div class="row"><span class="mut sm" id="arr">Arrástralos a cualquier parte de esta pantalla o</span><input type="file" id="file" multiple accept=".xlsx"><label class="b p" for="file">Subir reportes de HotelKey</label></div></div>
+  <div id="lote" class="row" style="margin-top:12px"></div></div></div>
+ <div class="w"><div id="sug"></div><div id="cods"></div>
+ <div id="cap"><div id="cols">
+  <div id="k-fa"><div class="rep"></div><div id="fa"></div></div>
+  <div id="k-fc"><div class="rep"></div><div id="fc"></div></div>
+  <div id="k-ma"><div class="rep"><div class="row sp"><h2>A mano</h2><button class="b" id="edc"></button></div><p id="edt"></p></div><div id="fm"></div><button class="lk sm" id="ceros">Poner en 0 no shows y caminados vacíos</button></div>
+  <div id="mas"><details id="x-hab"><summary></summary><div><div class="scroll"><table class="det" id="d-hab"></table></div><button class="b" data-add="hab" style="margin-top:6px">Agregar habitación</button></div></details>
+   <details id="x-eve"><summary></summary><div><div class="scroll"><table class="det" id="d-eve"></table></div><button class="b" data-add="eve" style="margin-top:6px">Agregar evento</button></div></details>
    <details id="x-obs"><summary>Observaciones</summary><div><textarea id="obs" aria-label="Observaciones"></textarea></div></details></div>
  </div>
- <aside aria-label="Revisión del día"><h2>Revisión del día</h2><div id="prog"><i></i></div><p id="est2" class="sm"></p>
-  <h3 style="margin-top:20px">Cuadre de habitaciones</h3><div id="cua"></div><div id="cuat"></div><div id="ale"></div>
-  <button class="b p" id="guarda" style="margin-top:18px">Guardar día</button><button class="lk sm" id="desc">Descartar cambios</button></aside></div>
+ <aside class="noche" aria-label="Cuadre y revisión del día"><figure class="fach" id="cua"></figure><div id="cuat"></div>
+  <div id="prog"><i></i></div><p id="est2" class="sm"></p><div id="ale"></div>
+  <button class="b p" id="guarda" title="Guardar (Ctrl+S)">Guardar día</button><button class="lk sm" id="desc">Descartar cambios</button><button class="lk sm" data-sinc hidden></button></aside></div></div>
+ <div id="soltar" hidden>Suelta los reportes para leerlos<span>Final Audit y Occupancy Forecast and History, en Excel</span></div>
 </section>
 
 <style>
-#th thead th{position:sticky;top:0;background:var(--bg)}#th .fin td{background:var(--soft)}#th .fin .name{background:var(--soft)}#th tfoot td{font-weight:650;border-top:2px solid var(--ink)}#th .b{padding:4px 10px;min-width:82px;text-align:left}#th .no td{color:var(--mut)}#th{font-size:13.5px}#th th,#th td{padding:4px 5px;font-size:13px}#th .hoy .b{border-color:var(--blue);border-width:2px}
-#revb{background:var(--warn);border:0;border-radius:10px;padding:0 18px;margin-bottom:22px}#rev{max-height:340px;overflow:auto}#rev td{white-space:normal;text-align:left}#rev td:first-child{width:104px}
+#meses{display:grid;grid-template-columns:repeat(12,minmax(58px,1fr));gap:5px;margin-top:16px;overflow-x:auto}#meses button{border:1px solid var(--line);border-radius:7px;background:none;padding:6px 4px 7px;line-height:1.2}#meses button:hover{background:var(--soft)}#meses small{display:block;white-space:nowrap;font-stretch:88%;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}#meses .on{background:var(--ink);color:var(--bg);font-weight:650}#meses .on small{color:inherit;opacity:.75}#meses .inc small{color:var(--amb)}#meses .on.inc small{color:#8a3f00;opacity:1}
+#hs{overflow:auto;max-height:calc(100vh - 262px);min-height:300px}#th{font-stretch:86%;font-size:14px;border-collapse:separate;border-spacing:0}#th th,#th td{padding:0 8px;height:30px}#th .ini{border-left:1px solid var(--line)}
+#th thead th{position:sticky;top:0;background:var(--bg);z-index:2;font-size:13px}#th thead tr+tr th{top:30px}#th .g th{color:var(--ink);font-weight:650;text-align:left;font-size:13.5px}#th .name{position:sticky;left:0;background:var(--bg);z-index:1;padding-left:0}#th thead .name{z-index:3}
+#th .fin td{background-color:var(--soft)}#th tbody tr:hover td{background-color:var(--soft)}#th tfoot td{position:sticky;bottom:0;background:var(--bg);font-weight:700;border-top:2px solid var(--ctl);z-index:1}#th .bp{background-image:linear-gradient(light-dark(#cfd6fb,#2f3c8c),light-dark(#cfd6fb,#2f3c8c));background-repeat:no-repeat;background-position:0 50%}
+#th .lk{min-height:28px;padding:0 6px 0 0;text-decoration:none;color:var(--ink);white-space:nowrap}#th .lk:hover{text-decoration:underline}#th .hoy .lk{color:var(--blue);font-weight:750}#th .no td{color:var(--mut)}#th .no .cp{color:var(--blue);text-decoration:underline}
+#revb{background:var(--warn);border:0;border-radius:8px;padding:0 15px;margin-top:14px}#rev{max-height:300px;overflow:auto}#rev td{white-space:normal;text-align:left;padding-block:3px}#rev td:first-child{width:80px}
+#tp td,#tp th{padding:0 12px 0 0;height:33px}#tp th{height:36px}#tp input{min-height:30px;padding:3px 8px;text-align:right}#tp .act td{background:var(--soft);font-weight:650}#tp tr:last-child td{border-top:2px solid var(--ctl)}
 </style>
 <section id="v-historico" hidden>
- <div class="row sp" style="margin-bottom:18px"><h1>Histórico</h1><div class="row"><select id="hm" aria-label="Mes"></select><select id="hy" aria-label="Año"></select></div></div>
- <p id="resp" class="est" style="margin:-8px 0 16px" hidden></p>
- <details id="revb"><summary></summary><div id="rev"></div></details>
- <div class="scroll"><table id="th"></table></div>
+ <div class="noche cab"><div class="w"><div class="row sp"><div class="row" style="gap:4px 16px"><h1>Histórico</h1><span id="resp" class="est" hidden></span></div><select id="hy" aria-label="Año"></select><select id="hm" hidden aria-label="Mes"></select></div><div id="meses" role="group" aria-label="Mes"></div></div></div>
+ <div class="w" style="padding-bottom:20px"><details id="revb"><summary></summary><div id="rev"></div></details><div id="hs" style="margin-top:10px" tabindex="0" role="region" aria-label="Días del mes"><table id="th"></table></div></div>
 </section>
 <section id="v-presupuesto" hidden>
- <div class="row sp" style="margin-bottom:6px"><h1>Presupuesto mensual</h1><div class="row"><select id="py" aria-label="Año del presupuesto"></select><button class="b" id="ped">Editar presupuesto</button><button class="b" id="pcop">Copiar del año anterior</button><button class="b" id="pcan">Cancelar</button><button class="b p" id="pg">Guardar presupuesto</button></div></div>
- <p id="pest" class="est" style="margin:0 0 10px"></p>
- <form id="pcl" class="aviso row" style="margin-bottom:16px" hidden><label for="clave"><b>Clave para editar el presupuesto</b></label><input type="password" id="clave" autocomplete="off" style="width:220px"><button class="b p">Entrar</button><button type="button" class="b" id="pclx">Cancelar</button><span id="pcla" class="sm" style="flex-basis:100%"></span></form>
- <p class="mut sm" style="margin-bottom:16px">El Flash divide cada mes entre sus días. Ocupación y tarifa se calculan solas, para detectar errores de captura.</p>
- <div class="scroll"><table class="det" id="tp"></table></div>
+ <div class="noche cab"><div class="w"><div class="row sp"><div class="row" style="gap:4px 16px"><h1>Presupuesto mensual</h1><span id="pest" class="est"></span></div><div class="row"><select id="py" aria-label="Año del presupuesto"></select><button class="b" id="ped">Editar presupuesto</button><button class="b" id="pcop">Copiar del año anterior</button><button class="b" id="pcan">Cancelar</button><button class="b p" id="pg">Guardar presupuesto</button></div></div></div></div>
+ <div class="w" style="padding-block:10px 40px"><div class="scroll"><table class="det" id="tp"></table></div><p class="mut sm" style="margin-top:12px">El Flash reparte cada mes entre sus días. Ocupación y tarifa se calculan solas y sirven para detectar errores de captura.</p></div>
 </section>
 </main>
-<style>#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100vw - 32px));background:light-dark(#12141c,#eceef5);color:light-dark(#fff,#12141c);border-radius:10px;padding:13px 18px;box-shadow:0 8px 28px #0005;z-index:9;display:flex;gap:16px;align-items:center}#msg span{min-width:0}#msg.bad{background:light-dark(#98160f,#ffb4ad);color:light-dark(#fff,#3a0503)}@media(max-width:980px){#msg{bottom:78px}}#msg button{flex:none;border:0;background:none;min-height:32px;text-decoration:underline}</style>
-<style>dialog{border:0;border-radius:14px;padding:24px;width:min(560px,calc(100vw - 32px));max-height:86vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}dialog::backdrop{background:#0b0d16a6}#cfl{max-height:50vh;overflow:auto}</style>
+<style>
+#msg{position:fixed;left:max(16px,calc(50vw - 664px));bottom:12px;max-width:min(560px,calc(100vw - 32px));background:light-dark(#0f1738,#eceffc);color:light-dark(#fff,#0f1738);border-radius:9px;padding:9px 8px 9px 16px;box-shadow:0 8px 30px #0007;z-index:9;display:flex;gap:6px;align-items:center}#msg.bad{background:light-dark(#98160f,#ffb4ad);color:light-dark(#fff,#3a0503)}#msg button{flex:none;border:0;background:none;min-height:32px;padding:4px 9px;text-decoration:underline;text-underline-offset:3px}#msg button:first-of-type{font-weight:650}#msg :focus-visible{outline-color:currentColor}@media(max-width:980px){#msg{bottom:74px}}
+dialog{border:0;border-radius:12px;padding:24px;width:min(540px,calc(100vw - 32px));max-height:86vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0009;outline:1px solid var(--line)}dialog::backdrop{background:#050922b8}#cfl{max-height:50vh;overflow:auto}#ck{width:min(430px,calc(100vw - 32px))}
+</style>
 <dialog id="cf" aria-labelledby="cft"><form method="dialog"><h2 id="cft">¿Reemplazar datos ya guardados?</h2><div id="cfl"></div><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="b" value="no" autofocus>Cancelar</button><button class="b p" value="si">Reemplazar y guardar</button></div></form></dialog>
-<dialog id="ck" aria-labelledby="ckt"><form id="ckf"><h2 id="ckt">Modificar datos del reporte</h2><p class="mut" style="margin:8px 0 16px">Estos datos vienen de HotelKey. Cámbialos a mano solo si no puedes subir el reporte correcto; el cambio queda registrado.</p><label for="ckc"><b>Clave</b></label><input type="password" id="ckc" autocomplete="off" aria-describedby="cka" style="width:100%;margin-top:6px"><p id="cka" class="sm" style="margin-top:8px"></p><div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="b" id="ckx">Cancelar</button><button class="b p">Continuar</button></div></form></dialog>
-<div id="msg" role="status" hidden><span></span><button>Cerrar</button></div>
+<dialog id="ck" aria-labelledby="ckt"><form id="ckf"><h2 id="ckt"></h2><p class="mut" id="ckd" style="margin:8px 0 16px"></p><label for="ckc" style="font-weight:650" id="ckl"></label><input type="password" id="ckc" autocomplete="off" aria-describedby="cka" style="width:100%;margin-top:6px"><p id="cka" class="sm" style="margin-top:8px"></p><div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="b" id="ckx">Cancelar</button><button class="b p">Continuar</button></div></form></dialog>
+<div id="tip" hidden></div>
+<div id="msg" role="status" hidden><span></span><button id="msga" hidden></button><button id="msgx">Cerrar</button></div>
 <script src="config.js"></script>
 <script src="flash.js"></script>
 <script src="api.js"></script>
