@@ -32,7 +32,7 @@ th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);whit
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>#demo{background:var(--luz);color:#1c1300;font-size:14px}#demo .w{padding-block:5px}#demo .lk{color:inherit;font-weight:650}</style>
-<div id="demo"><div class="w row sp"><span><b>Demostración con datos inventados.</b> Lo que guardes queda solo en este navegador.</span><div class="row"><button class="lk" id="d-ej" style="margin-right:12px">Probar un reporte de ejemplo</button><button class="lk" id="d-re">Reiniciar demo</button></div></div></div>
+<div id="demo"><div class="w row sp"><span><b>Demostración: las cifras son inventadas, no son resultados del hotel.</b> Lo que guardes queda solo en este navegador.</span><div class="row"><button class="lk" id="d-ej" style="margin-right:12px">Probar un reporte de ejemplo</button><button class="lk" id="d-re">Reiniciar demo</button></div></div></div>
 <style>
 #top{position:sticky;top:0;z-index:7;border-bottom:1px solid var(--line)}#top .w{display:flex;gap:0 26px;align-items:center;min-height:56px}
 #top b{font-size:17px;font-weight:750;font-stretch:116%;white-space:nowrap}#marca{display:flex;gap:11px;align-items:center;line-height:1.15}#marca img{height:36px;width:auto;border-radius:3px;outline:1px solid #ffffff40}#marca span{display:block;font-size:12.5px;font-stretch:88%;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -69,9 +69,10 @@ nav i{font-style:normal;font-size:12.5px;font-weight:650;background:var(--amb);c
 .ley .a::before,.ley .pp::before{content:"";display:inline-block;width:14px;height:2px;background:#fff;margin-right:6px;vertical-align:4px}.ley .pp::before{background:none;height:0;border-top:1px dashed var(--amb)}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#0f1738;border-radius:7px;padding:7px 11px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 22px #0007;white-space:pre-line;font-variant-numeric:tabular-nums}
 #tf .sec td{font-weight:680;font-stretch:104%;padding-top:18px;border-bottom-color:var(--ctl)}#tf .r{font-weight:650}#tf .a{color:var(--mut)}#tf .tot td{font-weight:700;background:var(--soft)}#tf .tot td:first-child{padding-left:0}#tf .ini{border-left:1px solid var(--line)}#tf .g th{text-align:center;color:var(--ink);font-weight:650}
-#tf tbody tr:not(.sec):hover td{background:var(--soft)}#tf .pc{width:150px}.vb{display:inline-block;position:relative;width:72px;height:10px;margin-left:10px;vertical-align:-1px;background:linear-gradient(var(--ctl),var(--ctl)) center/1px 100% no-repeat}.vb i{position:absolute;inset-block:1px;border-radius:2px;background:currentColor;opacity:.75}
+#tf tbody tr:not(.sec):hover td{background:var(--soft)}#tf .pc{width:150px}.vb{display:inline-block;position:relative;width:72px;height:10px;margin-left:10px;vertical-align:-1px;background:linear-gradient(var(--ctl),var(--ctl)) center/1px 100% no-repeat}.vb i{position:absolute;inset-block:1px;min-width:3px;border-radius:1px;background:currentColor;opacity:.75}
 #tf.t3{font-stretch:84%;font-size:14px}#tf.t3 td,#tf.t3 th{padding:7px 4px}#tf.t3 .name{padding-left:0}
 .dos{columns:3 320px;column-gap:44px;margin-top:30px}.dos>div{break-inside:avoid;margin-bottom:26px}.dos th:first-child{color:var(--ink);font-weight:680;font-stretch:104%;font-size:15.5px}.dos td,.dos th{padding-block:6px}@media(max-width:400px){.dos td,.dos th{padding-inline:5px}.dos table{font-stretch:86%}}
+@media(max-width:1200px){#hero{grid-template-columns:240px minmax(0,1fr);gap:20px 28px}#kp{gap:12px 16px}#kp p{font-size:13px;font-stretch:84%}}
 @media(max-width:1180px){.vb{display:none}#tf .pc{width:auto}}
 @media(max-width:1000px){#kp{grid-template-columns:1fr 1fr}#hero{grid-template-columns:minmax(200px,260px) minmax(0,1fr);align-items:start}#bars button:not(.on):not(.lab) em{display:none}}
 @media(max-width:700px){#hero{grid-template-columns:minmax(0,1fr)}.fach{max-width:320px}#bars{gap:2px}#tf:not(.t3) .pc,#tf:not(.t3) .a{display:none}#tf:not(.t3) td,#tf:not(.t3) th{padding-inline:4px}#kp p{white-space:normal}#tf .name{white-space:normal}.scroll .name{position:sticky;left:0;background:var(--bg);z-index:1}}
@@ -155,8 +156,8 @@ dialog{border:0;border-radius:12px;padding:24px;width:min(540px,calc(100vw - 32p
 <dialog id="ck" aria-labelledby="ckt"><form id="ckf"><h2 id="ckt"></h2><p class="mut" id="ckd" style="margin:8px 0 16px"></p><label for="ckc" style="font-weight:650" id="ckl"></label><input type="password" id="ckc" autocomplete="off" aria-describedby="cka" style="width:100%;margin-top:6px"><p id="cka" class="sm" style="margin-top:8px"></p><div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="b" id="ckx">Cancelar</button><button class="b p">Continuar</button></div></form></dialog>
 <div id="tip" hidden></div>
 <div id="msg" role="status" hidden><span></span><button id="msga" hidden></button><button id="msgx">Cerrar</button></div>
-<script src="config.js"></script>
-<script src="flash.js"></script>
-<script src="api.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=1.6"></script>
+<script src="flash.js?v=1.6"></script>
+<script src="api.js?v=1.6"></script>
+<script src="app.js?v=1.6"></script>
 </body></html>
