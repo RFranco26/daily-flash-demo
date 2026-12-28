@@ -3,104 +3,117 @@
 <meta name="robots" content="noindex">
 <title>Daily Flash · Demostración</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf4);--mut:light-dark(#5d5f6b,#a3a6b8);--line:light-dark(#dcdde4,#2b2d3f);--soft:light-dark(#f3f4f8,#171929);--blue:light-dark(#1d2bd8,#8d97ff);--band:light-dark(#1d2bd8,#1a2175);--bad:light-dark(#c01818,#ff8a80);--warn:light-dark(#fff1cf,#3a2f10)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1017);--ink:light-dark(#12141c,#eceef5);--mut:light-dark(#575b69,#a6abbd);--line:light-dark(#dfe1e7,#2a2e3d);--soft:light-dark(#f4f5f8,#171a25);--blue:light-dark(#1d2bd8,#98a2ff);--fill:light-dark(#1d2bd8,#3c49e6);--top:light-dark(#1d2bd8,#161b52);--bar:light-dark(#aab1f5,#4b54a8);--good:light-dark(#0b7043,#62d6a0);--bad:light-dark(#b3201a,#ff968d);--warn:light-dark(#fff2d1,#372c10);--amb:light-dark(#c26a00,#ffb347)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;margin:0}h2{font-size:28px}h3{font-size:16px;font-weight:600;margin:0 0 6px}p{margin:0}
-.w{max-width:1360px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
-button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-.b,select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
-.b.p{background:var(--band);border-color:var(--band);color:#fff;font-weight:600}.b:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
-.mut{color:var(--mut)}.sm{font-size:14px}.bad{color:var(--bad)}[hidden]{display:none!important}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-size:14px}th{font-weight:500;color:var(--mut)}
-th:first-child,td:first-child{text-align:left}.aviso{background:var(--warn);border-radius:6px;padding:12px 14px}
-section{padding-block:28px 64px}
-@media(max-width:600px){th,td{font-size:13px;padding:7px 6px}.scroll .name{position:sticky;left:0;background:var(--bg);width:34vw;white-space:normal}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding:80px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:650;letter-spacing:-.015em}h2{font-size:20px;line-height:1.2;font-weight:650;letter-spacing:-.01em}h3{font-size:16px;font-weight:650}
+.w{max-width:1280px;margin:auto;padding-inline:clamp(16px,3.4vw,36px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.mut{color:var(--mut)}.sm{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--blue)}
+.b,select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px}.b:hover{background:var(--soft)}
+.b.p{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}.b.p:hover{filter:brightness(1.1)}.b:disabled{opacity:.45;cursor:default}
+.lk{border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:44px}
+input,select,textarea{border-color:light-dark(#8b90a0,#5d6377)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--soft);max-width:100%;overflow-x:auto}.seg button{border:0;background:none;border-radius:7px;min-height:40px;padding:6px 16px;white-space:nowrap}.seg .on{background:var(--bg);font-weight:600;box-shadow:0 1px 3px #0003}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:500;color:var(--mut);font-size:14px}th:first-child,td:first-child{text-align:left;padding-left:0}
+.aviso{background:var(--warn);border-radius:8px;padding:12px 16px}.good{color:var(--good)}.bad{color:var(--bad)}
+section{padding-block:22px 64px}
+@media(max-width:640px){table{font-size:14px}th,td{padding:9px 7px}.scroll .name{position:sticky;left:0;background:var(--bg);z-index:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>#orig{display:none!important}#demo{background:var(--warn);font-size:14px}#demo .w{padding-block:8px}</style>
+<style>#demo{background:var(--warn);font-size:14px}#demo .w{padding-block:6px}</style>
 <div id="demo"><div class="w row sp"><span><b>Demostración con datos inventados.</b> Lo que guardes queda solo en este navegador.</span><div class="row"><button class="b" id="d-ej">Probar un reporte de ejemplo</button><button class="b" id="d-re">Reiniciar demo</button></div></div></div>
 <style>
-header{background:var(--band);color:#fff}header .w{padding-top:18px}
-header .mut{color:#cdd2ff}h1{font-size:clamp(30px,4.6vw,46px)}
-header .b,header input{background:transparent;border-color:#7f88f0;color:#fff;color-scheme:dark}
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:20px 0 14px}
-.kp b{display:block;font:500 clamp(24px,3.6vw,40px)/1.1 Georgia,serif;font-variant-numeric:lining-nums}.kp span{font-size:14px;color:#cdd2ff}
-#bars{display:flex;gap:3px;height:112px;align-items:flex-end}
-#bars button{flex:1;height:100%;border:0;background:none;padding:0;position:relative;color:#cdd2ff;font-size:13px}
-#bars i{position:absolute;left:0;right:0;bottom:20px;background:#8d97ff;border-radius:2px 2px 0 0}#bars .on i{background:#fff}#bars .on em{color:#fff;font-weight:600}
-#bars u{position:absolute;left:0;right:0;height:2px;background:#ffb43a}#bars em{position:absolute;bottom:0;left:0;right:0;font-style:normal;font-size:13px;line-height:18px}
-nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px}nav a{color:#cdd2ff;text-decoration:none;padding:12px 16px;border-radius:6px 6px 0 0;white-space:nowrap}nav a.on{background:var(--bg);color:var(--ink);font-weight:600}
-@media(max-width:640px){.kp{grid-template-columns:1fr 1fr;gap:12px}#bars{gap:2px}#bars button:not(.on):not(.lab) em{display:none}nav a{padding:12px 11px}}
+header{background:var(--top);color:#fff;position:sticky;top:0;z-index:5}header .w{display:flex;gap:4px 28px;align-items:center;flex-wrap:wrap}
+header b{font-size:18px;letter-spacing:-.01em;padding-block:12px}nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+nav a{color:#dfe2ff;text-decoration:none;padding:16px 14px 13px;border-bottom:3px solid transparent;white-space:nowrap}nav a:hover{color:#fff}nav a.on{color:#fff;font-weight:600;border-color:#fff}header :focus-visible{outline-color:#fff;outline-offset:-3px}
+nav i{font-style:normal;font-size:13px;font-weight:600;background:#ffd27a;color:#2b1a00;border-radius:99px;padding:1px 8px;margin-left:6px}
+#dia{padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}#dia .b{padding:8px 15px}#dia input{width:158px}
+.est{display:inline-flex;align-items:center;gap:7px;font-size:14px;margin-top:4px;color:var(--mut)}.est::before{content:"";width:9px;height:9px;border-radius:9px;background:var(--good)}.est.no::before{background:var(--amb)}
+@media(max-width:640px){header b{padding:10px 0 0;width:100%}nav{margin:0 -8px;width:calc(100% + 16px)}nav a{padding:10px 9px 9px;font-size:15px}#dia .row{width:100%}#dia input{flex:1}}
 </style>
-<header><div class="w">
- <div class="row sp"><div><h1 id="tit">Daily Flash</h1><p class="mut sm">Hotel de demostración · BY-CN-FR-001</p></div>
- <div class="row"><button class="b" id="ant" aria-label="Día anterior">‹</button><input type="date" id="fecha" aria-label="Fecha"><button class="b" id="sig" aria-label="Día siguiente">›</button></div></div>
- <div class="kp" id="kp"></div>
- <div id="bars" aria-label="Ocupación por día del mes"></div>
- <p class="mut sm">Ocupación por día; la línea ámbar es el año anterior.</p>
- <nav><a href="#flash">Flash</a><a href="#captura">Captura</a><a href="#historico">Histórico</a><a href="#presupuesto">Presupuesto</a></nav>
-</div></header>
-<main class="w"><p id="estado" class="aviso" style="margin-top:20px">Cargando la información…</p><p id="msg" role="status" class="aviso" style="margin-top:20px" hidden></p>
+<header><div class="w"><b>Daily Flash</b><nav aria-label="Secciones"><a href="#flash">Flash</a><a href="#captura">Captura</a><a href="#historico">Histórico<i id="npend" hidden></i></a><a href="#presupuesto">Presupuesto</a></nav></div></header>
+<main class="w">
+<p id="estado" class="aviso" style="margin-top:20px">Cargando la información…</p>
+<div id="dia" hidden><div><h1 id="tit"></h1><span id="chip" class="est"></span></div>
+ <div class="row"><button class="b" id="ant" aria-label="Día anterior">‹</button><input type="date" id="fecha" aria-label="Elegir fecha"><button class="b" id="sig" aria-label="Día siguiente">›</button></div></div>
 
 <style>
-#tf .g th{color:var(--ink);font-weight:600;text-align:center;border-bottom:2px solid var(--blue)}#tf .g th:first-child{border:0}
-#tf .sec td{font-weight:600;padding-top:18px;border-bottom-color:var(--ink)}#tf .tot td{font-weight:600;background:var(--soft)}
-#tf .r{font-weight:600}#tf .v,#tf .a{color:var(--mut)}#tf td.neg{color:var(--bad)}
-@media(min-width:1361px){#tf th,#tf td{font-size:13px;padding:7px 5px}}.seg{display:none}.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:36px}.dos>div{margin-bottom:28px}
-@media(max-width:1360px){.seg{display:flex;gap:0;margin-bottom:12px}.seg button{border-radius:0;flex:1}.seg .on{background:var(--band);color:#fff}
- .p0 .c1,.p0 .c2,.p1 .c0,.p1 .c2,.p2 .c0,.p2 .c1{display:none}}
-@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
+#frase{font-size:clamp(19px,2.1vw,24px);line-height:1.3;max-width:34em;margin:20px 0 22px;letter-spacing:-.01em}
+#kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}#kp>div{padding:16px 20px;border-left:1px solid var(--line)}#kp>div:first-child{border:0;padding-left:0}
+#kp strong{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.15;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}#kp dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}#kp dt{color:var(--mut)}#kp dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+#bars{display:flex;gap:3px;height:150px;margin-top:10px;border-top:1px dashed var(--line)}
+#bars button{flex:1;border:0;background:none;padding:0;position:relative;font-size:13px;color:var(--mut)}#bars i{position:absolute;inset:auto 0 22px;background:var(--bar);border-radius:3px 3px 0 0}#bars button:hover i{background:var(--blue)}#bars .on i{background:var(--fill)}#bars .on em{color:var(--ink);font-weight:700}
+#bars u{position:absolute;left:0;right:0;height:3px;background:var(--amb)}#bars em{position:absolute;inset:auto 0 0;font-style:normal;line-height:20px}#bars .fal i{top:0;background:none;border:1px dashed var(--mut);opacity:.55}
+.ley{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mut);margin-top:6px}.ley span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;background:var(--bar);vertical-align:-1px}.ley .a::before{height:3px;background:var(--amb);vertical-align:4px}.ley .fs::before{background:none;border:1px dashed var(--mut)}
+#tf .sec td{font-weight:650;padding-top:22px;border-bottom:1px solid var(--ink)}#tf .r{font-weight:650}#tf .a{color:var(--mut)}#tf .tot td{font-weight:650;background:var(--soft)}#tf .tot td:first-child{padding-left:0}#tf .ini{border-left:1px solid var(--line)}#tf .g th{text-align:center;color:var(--ink);font-weight:650}
+#tf.t3{font-size:13px}#tf.t3 td,#tf.t3 th{padding:7px 3px;font-size:13px}#tf.t3 .name{padding-left:0}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:40px}.dos th:first-child{color:var(--ink);font-weight:650;font-size:16px}
+@media(max-width:900px){#kp{grid-template-columns:1fr 1fr}#kp>div{border:0;padding:14px 12px 14px 0}#kp>div:nth-child(n+3){border-top:1px solid var(--line)}.dos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#bars{gap:2px}#bars button:not(.on):not(.lab) em{display:none}#tf:not(.t3) .pc,#tf:not(.t3) .a{display:none}#tf:not(.t3) td,#tf:not(.t3) th{padding-inline:3px;font-size:13.5px}#tf .name{white-space:normal}#kp dl{font-size:13px;column-gap:6px}#kp>div:nth-child(even){padding-right:0}#tf .name{padding-left:0!important}}
 </style>
 <section id="v-flash" hidden>
- <div class="row sp" style="margin-bottom:16px"><h2>Resultado del día</h2><div class="row"><button class="b" id="pdf">Descargar PDF</button><button class="b" id="xls">Descargar Excel</button></div></div>
- <p id="falta" class="aviso" style="margin-bottom:16px" hidden></p>
- <div class="seg"><button class="b" data-p="0">Hoy</button><button class="b" data-p="1">Mes</button><button class="b" data-p="2">Año</button></div>
- <div class="scroll"><table id="tf"></table></div>
+ <div class="row sp"><div class="seg" role="group" aria-label="Periodo"><button data-p="0">Hoy</button><button data-p="1">Mes</button><button data-p="2">Año</button><button data-p="3">Comparar los tres</button></div>
+ <div class="row"><button class="b" id="pdf">Descargar PDF</button><button class="b" id="xls">Descargar Excel</button></div></div>
+ <div id="falta" class="aviso row sp" style="margin-top:18px" hidden><span></span><button class="b p" id="ircap">Capturar este día</button></div>
+ <p id="frase"></p><div id="kp"></div>
+ <h2 style="margin-top:34px">Ocupación del mes</h2><div id="bars"></div>
+ <div class="ley"><span>Este año</span><span class="a">Año anterior</span><span class="fs">Sin capturar</span></div>
+ <h2 style="margin:38px 0 6px">Detalle</h2><div class="scroll"><table id="tf"></table></div>
  <div class="dos" id="est"></div><div id="adi"></div>
 </section>
 
 <style>
-#drop{border:2px dashed var(--blue);border-radius:8px;padding:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:16px 0}#drop.over{background:var(--soft)}
-#drop label{display:inline-flex;align-items:center}#file{position:absolute;opacity:0;width:1px;height:1px}
-#cua{display:flex;height:44px;border-radius:6px;overflow:hidden;background:var(--soft);margin:8px 0}#cua i{font-style:normal;font-size:14px;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
-#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:24px}
-.f{display:grid;grid-template-columns:1fr 140px;gap:2px 12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.f input{text-align:right;width:100%}.f small{font-size:13px;color:var(--mut);display:block}.f.ch input{border-color:var(--blue);border-width:2px}
-.det input,.det select{width:100%;min-width:92px}.det td{padding:4px}.det th{padding:4px;text-align:left}
-#obs{width:100%;min-height:96px}#pie{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:24px}
-ul{margin:4px 0;padding-left:20px}
-@media(max-width:760px){#form{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:1fr 120px}}
+#cap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px 48px;align-items:start}
+.paso{padding-block:22px;border-top:1px solid var(--line)}.paso:first-child{border:0;padding-top:4px}.paso>.row:first-child{margin-bottom:10px}
+#drop{border:2px dashed var(--blue);border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}#drop.over{background:var(--soft)}#drop label{display:inline-flex;align-items:center}#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+*{outline:3px solid var(--blue)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.f{display:grid;grid-template-columns:1fr 128px;gap:2px 12px;align-items:center;padding:6px 0}.f input{text-align:right;width:100%;font-variant-numeric:tabular-nums}.f small{font-size:13px;color:var(--mut);display:block}
+.f.vac input{border-color:var(--amb);border-width:2px;background:var(--warn)}.f.ch input{border-color:var(--blue);border-width:2px}
+aside{position:sticky;top:76px;background:var(--soft);border-radius:14px;padding:20px}aside .p{width:100%;min-height:50px;font-size:17px}
+#prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 6px}#prog i{display:block;height:100%;background:var(--good);transition:width .2s}
+#cua{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--line);margin:10px 0 8px}#cuat{display:grid;grid-template-columns:auto 1fr auto;gap:3px 9px;font-size:15px;align-items:center;font-variant-numeric:tabular-nums}#cuat s{width:11px;height:11px;border-radius:3px;text-decoration:none}
+#ale ul,#ale ol{padding-left:18px;margin:0}#ale .aviso{margin-top:14px;font-size:15px}
+.det input,.det select{width:100%;min-width:96px}.det td{padding:4px 6px 4px 0}.det th{text-align:left;padding:4px 6px 4px 0}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:600;min-height:44px}details>div{padding-bottom:20px}#obs{width:100%;min-height:96px}
+@media(max-width:980px){#cap{grid-template-columns:minmax(0,1fr)}aside{position:static}#guarda{position:fixed;left:16px;right:16px;bottom:14px;width:auto;z-index:6;box-shadow:0 6px 24px #0006}#guarda:disabled{display:none}#v-captura{padding-bottom:110px}}
+@media(max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="v-captura" hidden>
- <div class="row sp"><h2 id="ct">Captura</h2><button class="b" id="pend">Ir al siguiente día sin capturar</button></div>
- <div id="drop"><div><b>Suelta aquí los reportes de HotelKey en Excel</b><p class="mut sm">Final Audit de uno o varios días, y Occupancy Forecast and History del día elegido.</p></div>
-  <label class="b p" for="file">Elegir archivos</label><input type="file" id="file" multiple accept=".xlsx,.xls,.csv"></div>
- <p id="orig" class="sm" hidden></p><div id="lote" class="row"></div><div id="cods"></div><div id="sug"></div>
- <div id="cua" aria-label="Cuadre de habitaciones"></div><p id="cuat" class="sm mut"></p><div id="ale"></div>
- <div id="form"></div>
- <div style="margin-top:28px"><h3>Cortesías y usos casa</h3><div class="scroll"><table class="det" id="d-hab"></table></div><button class="b" data-add="hab">Agregar habitación</button></div>
- <div style="margin-top:28px"><h3>Eventos del día</h3><div class="scroll"><table class="det" id="d-eve"></table></div><button class="b" data-add="eve">Agregar evento</button></div>
- <div style="margin-top:28px"><h3><label for="obs">Observaciones</label></h3><textarea id="obs"></textarea></div>
- <div id="pie" class="row sp"><span id="est2" class="sm mut"></span><div class="row"><button class="b" id="desc">Descartar cambios</button><button class="b p" id="guarda">Guardar día</button></div></div>
+<section id="v-captura" hidden><div id="lote" class="row" style="margin-bottom:14px"></div><div id="sug"></div>
+ <div id="cap"><div>
+  <div class="paso"><div class="row sp"><h2>1. Sube el Final Audit</h2><p id="orig" class="sm" hidden></p></div>
+   <div id="drop"><div><b id="dropt"></b><p class="mut sm">En Excel, uno o varios días. También lee el Occupancy Forecast and History del día elegido.</p></div><label class="b p" for="file">Elegir archivos</label><input type="file" id="file" multiple accept=".xlsx,.xls,.csv"></div><div id="cods"></div></div>
+  <div class="paso"><div class="row sp"><h2>2. Completa lo que no trae el reporte</h2><button class="lk sm" id="ceros">Poner en 0 no shows y caminados vacíos</button></div><div class="cols" id="fm"></div></div>
+  <div class="paso"><div class="row sp"><h2>3. Revisa lo que se leyó</h2></div><div class="cols" id="fa"></div></div>
+  <div><details id="x-hab"><summary></summary><div><div class="scroll"><table class="det" id="d-hab"></table></div><button class="b" data-add="hab">Agregar habitación</button></div></details>
+   <details id="x-eve"><summary></summary><div><div class="scroll"><table class="det" id="d-eve"></table></div><button class="b" data-add="eve">Agregar evento</button></div></details>
+   <details id="x-obs"><summary>Observaciones</summary><div><textarea id="obs" aria-label="Observaciones"></textarea></div></details></div>
+ </div>
+ <aside aria-label="Revisión del día"><h2>Revisión del día</h2><div id="prog"><i></i></div><p id="est2" class="sm"></p>
+  <h3 style="margin-top:20px">Cuadre de habitaciones</h3><div id="cua"></div><div id="cuat"></div><div id="ale"></div>
+  <button class="b p" id="guarda" style="margin-top:18px">Guardar día</button><button class="lk sm" id="desc">Descartar cambios</button></aside></div>
 </section>
 
+<style>
+#th thead th{position:sticky;top:0;background:var(--bg)}#th .fin td{background:var(--soft)}#th .fin .name{background:var(--soft)}#th tfoot td{font-weight:650;border-top:2px solid var(--ink)}#th .b{padding:4px 10px;min-width:82px;text-align:left}#th .no td{color:var(--mut)}#th{font-size:13.5px}#th th,#th td{padding:4px 5px;font-size:13px}#th .hoy .b{border-color:var(--blue);border-width:2px}
+#revb{background:var(--warn);border:0;border-radius:10px;padding:0 18px;margin-bottom:22px}#rev{max-height:340px;overflow:auto}#rev td{white-space:normal;text-align:left}#rev td:first-child{width:104px}
+</style>
 <section id="v-historico" hidden>
- <div class="row sp"><h2>Histórico</h2><div class="row"><select id="hm" aria-label="Mes"></select><select id="hy" aria-label="Año"></select></div></div>
- <p class="mut sm" style="margin:6px 0 14px">Toca un día para abrirlo en Captura.</p>
+ <div class="row sp" style="margin-bottom:18px"><h1>Histórico</h1><div class="row"><select id="hm" aria-label="Mes"></select><select id="hy" aria-label="Año"></select></div></div>
+ <details id="revb"><summary></summary><div id="rev"></div></details>
  <div class="scroll"><table id="th"></table></div>
- <h2 style="margin:40px 0 8px">Por revisar</h2><div id="rev"></div>
 </section>
-
 <section id="v-presupuesto" hidden>
- <div class="row sp"><h2>Presupuesto mensual</h2><div class="row"><select id="py" aria-label="Año del presupuesto"></select><button class="b" id="pcop">Copiar del año anterior</button><button class="b p" id="pg">Guardar presupuesto</button></div></div>
- <p class="mut sm" style="margin:6px 0 14px">El Flash divide cada mes entre sus días.</p>
+ <div class="row sp" style="margin-bottom:6px"><h1>Presupuesto mensual</h1><div class="row"><select id="py" aria-label="Año del presupuesto"></select><button class="b" id="pcop">Copiar del año anterior</button><button class="b p" id="pg">Guardar presupuesto</button></div></div>
+ <p class="mut sm" style="margin-bottom:16px">El Flash divide cada mes entre sus días. Ocupación y tarifa se calculan solas, para detectar errores de captura.</p>
  <div class="scroll"><table class="det" id="tp"></table></div>
 </section>
 </main>
+<style>#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100vw - 32px));background:light-dark(#12141c,#eceef5);color:light-dark(#fff,#12141c);border-radius:10px;padding:13px 18px;box-shadow:0 8px 28px #0005;z-index:9;display:flex;gap:16px;align-items:center}#msg.bad{background:light-dark(#98160f,#ffb4ad);color:light-dark(#fff,#3a0503)}@media(max-width:980px){#msg{bottom:78px}}#msg button{border:0;background:none;min-height:32px;text-decoration:underline}</style>
+<div id="msg" role="status" hidden><span></span><button>Cerrar</button></div>
 <script src="config.js"></script>
 <script src="flash.js"></script>
 <script src="api.js"></script>
