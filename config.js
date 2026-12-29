@@ -14,7 +14,6 @@ window.FLASH_CONFIG = {
   habitaciones: 163,
   direccion: "Carretera Guadalajara-Nogales No. 440, Fracc. San Juan de Ocotán, C.P. 45019, Guadalajara, Jalisco",
   telefono: "33 2994 1020",
-  logoHotel: "logo-hotel.png", logos: "logos.png",
   aviso: "DEMOSTRACIÓN: las cifras son inventadas, no son resultados del hotel",
   codigos: {
     "1314": "hotel", "1321": "hotel",

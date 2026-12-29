@@ -234,7 +234,6 @@ async function aPDF(){
  const flecha=(v,xx,yy,q)=>{D.setFillColor(...(v>0?VERDE:ROJO));v>0?D.triangle(xx,yy,xx+q,yy,xx+q/2,yy-q*.9,'F'):D.triangle(xx,yy-q*.9,xx+q,yy-q*.9,xx+q/2,yy,'F')};
  t('Daily Flash'+(C.formato?'. '+C.formato:''),L,8.5,7,GRIS,1);t(C.hotel,L,14.5,14,NOCHE,1);t(`Cierre del ${semana(S.fecha,'long')} ${largo(S.fecha)}. Día ${DF.diaAnio(y,m,d)} del año. ${S.H} habitaciones.`,L,19,8,GRIS);
  if(C.aviso)t(C.aviso,L+A,20,7,ROJO,1,{align:'right'});
- const lg=$('plogo');if(lg.complete&&lg.naturalWidth)D.addImage(lg,'PNG',L+A-42,4,42,42*lg.naturalHeight/lg.naturalWidth);
  D.setDrawColor(...NOCHE).setLineWidth(.5).line(L,21,L+A,21);
  // indicadores
  const w0=33,w=(A-w0)/5;t('Indicadores del día',L,27.5,8,NOCHE,1);t(d+' de '+MESES[m-1].toLowerCase(),L,33,11,AZUL,1);t('Contra la meta del día',L,37.5,6.5,GRIS);t('Mes y año a la fecha',L,41,6.5,GRIS);
@@ -276,8 +275,7 @@ async function aXLS(){
 }
 /* ---------- general ---------- */
 // datos del hotel: salen de config.js; lo que no esté ahí no se muestra
-{const C=FLASH_CONFIG;$('mhotel').textContent=C.hotel;$('plogo').alt='Logos de '+C.hotel;
- for(const[i,f]of[['mlogo',C.logoHotel],['plogo',C.logos]])if(f){$(i).src=f;$(i).hidden=false}
+{const C=FLASH_CONFIG;$('mhotel').textContent=C.hotel;
  $('pinfo').innerHTML=`<p><b>${e(C.hotel)}</b></p>${C.direccion||C.telefono?`<p>${e([C.direccion,C.telefono&&'Tel. '+C.telefono].filter(Boolean).join('. '))}</p>`:''}<p>${e([C.habitaciones+' habitaciones',C.codigo&&'código '+C.codigo,C.formato&&'formato '+C.formato].filter(Boolean).join(', '))}</p>${C.aviso?`<p>${e(C.aviso)}.</p>`:''}`}
 function pinta(){
  if(!S.listo)return;const v=vista();document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+v;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});for(const q of VISTAS)$('v-'+q).hidden=q!==v;$('dia').hidden=v!=='flash'&&v!=='captura';abreCal(0);

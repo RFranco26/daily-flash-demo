@@ -35,7 +35,7 @@ th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);whit
 <div id="demo"><div class="w row sp"><span><b>Demostración: las cifras son inventadas, no son resultados del hotel.</b> Lo que guardes queda solo en este navegador.</span><div class="row"><button class="lk" id="d-ej" style="margin-right:12px">Probar un reporte de ejemplo</button><button class="lk" id="d-re">Reiniciar demo</button></div></div></div>
 <style>
 #top{position:sticky;top:0;z-index:7;border-bottom:1px solid var(--line)}#top .w{display:flex;gap:0 26px;align-items:center;min-height:56px}
-#top b{font-size:17px;font-weight:750;font-stretch:116%;white-space:nowrap}#marca{display:flex;gap:11px;align-items:center;line-height:1.15}#marca img{height:36px;width:auto;border-radius:3px;outline:1px solid #ffffff40}#marca span{display:block;font-size:12.5px;font-stretch:88%;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top b{font-size:17px;font-weight:750;font-stretch:116%;white-space:nowrap}#marca{display:flex;gap:11px;align-items:center;line-height:1.15}#marca span{display:block;font-size:12.5px;font-stretch:88%;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav{display:flex;gap:2px;align-self:stretch;overflow-x:auto;scrollbar-width:none}
 nav a{display:flex;align-items:center;color:var(--mut);text-decoration:none;padding:3px 13px 0;border-bottom:3px solid transparent;white-space:nowrap}nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);font-weight:650;border-color:var(--luz)}nav :focus-visible{outline-offset:-3px}
 nav i{font-style:normal;font-size:12.5px;font-weight:650;background:var(--amb);color:#2b1500;border-radius:99px;padding:0 7px;margin-left:7px}
@@ -46,10 +46,10 @@ nav i{font-style:normal;font-size:12.5px;font-weight:650;background:var(--amb);c
 #calg .inc::after{background:var(--amb)}#calg .fal{border:1px dashed var(--ctl)}#calg .aun::after,#calg .fal::after,#calg button:disabled::after{display:none}#calg button:disabled{opacity:.38;cursor:default}#calg .on,#calg .on:hover:enabled{background:var(--luz);color:#1c1300;font-weight:700}#calg .on::after{background:#1c1300}
 .cley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut)}.cley span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--good)}.cley .inc::before{background:var(--amb)}.cley .fal::before{height:10px;background:none;border:1px dashed var(--ctl);vertical-align:-1px}
 @media(max-width:1150px){#marca span{max-width:170px}}@media(max-width:820px){#top .w{flex-wrap:wrap;padding-top:8px}nav{order:3;width:100%;height:42px}nav a{padding-inline:9px;flex:1 0 auto;justify-content:center}#cal{min-width:0}}
-@media(max-width:480px){#marca{gap:8px}#marca img{height:29px}#marca span{display:none}#top b{font-size:15px}#top .w{column-gap:8px}#dia>.b{padding-inline:8px}#cal{font-stretch:84%}}
-@media(max-width:400px){#marca img{display:none}#calp{width:calc(100vw - 32px)}nav a{padding-inline:5px;font-stretch:88%}#dia>.b{padding-inline:10px}}
+@media(max-width:480px){#marca{gap:8px}#marca span{display:none}#top b{font-size:15px}#top .w{column-gap:8px}#dia>.b{padding-inline:8px}#cal{font-stretch:84%}}
+@media(max-width:400px){#calp{width:calc(100vw - 32px)}nav a{padding-inline:5px;font-stretch:88%}#dia>.b{padding-inline:10px}}
 </style>
-<header id="top" class="noche"><div class="w"><div id="marca"><img id="mlogo" alt="" hidden><div><b>Daily Flash</b><span id="mhotel"></span></div></div><nav aria-label="Secciones"><a href="#flash">Flash</a><a href="#captura">Captura</a><a href="#historico">Histórico<i id="npend" hidden></i></a><a href="#presupuesto">Presupuesto</a></nav>
+<header id="top" class="noche"><div class="w"><div id="marca"><div><b>Daily Flash</b><span id="mhotel"></span></div></div><nav aria-label="Secciones"><a href="#flash">Flash</a><a href="#captura">Captura</a><a href="#historico">Histórico<i id="npend" hidden></i></a><a href="#presupuesto">Presupuesto</a></nav>
 <div id="dia" hidden><button class="b" id="ant" aria-label="Día anterior" title="Día anterior (flecha izquierda)">‹</button><button class="b" id="cal" aria-haspopup="dialog" aria-expanded="false"></button><button class="b" id="sig" aria-label="Día siguiente" title="Día siguiente (flecha derecha)">›</button>
  <div id="calp" class="noche" role="dialog" aria-label="Elegir día" hidden><div class="row sp"><button class="b" data-cm="-1" aria-label="Mes anterior">‹</button><h2 id="calt"></h2><button class="b" data-cm="1" aria-label="Mes siguiente">›</button></div><div id="calg"></div><div class="cley"><span>Completo</span><span class="inc">Faltan datos</span><span class="fal">Sin capturar</span></div>
   <div class="row sp" style="margin-top:12px"><label for="fecha" class="sm">Ir a la fecha</label><input type="date" id="fecha" style="width:160px"></div></div></div></div></header>
@@ -146,8 +146,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:11px 0;f
  <div class="w" style="padding-block:10px 40px"><div class="scroll"><table class="det" id="tp"></table></div><p class="mut sm" style="margin-top:12px">El Flash reparte cada mes entre sus días. Ocupación y tarifa se calculan solas y sirven para detectar errores de captura.</p></div>
 </section>
 </main>
-<style>#pie{border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}#pie .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:18px 26px}#pie img{height:52px;width:auto;background:#fff;border-radius:7px;padding:7px 10px}#pie b{color:var(--ink);font-weight:650}#pie p+p{margin-top:2px}@media(max-width:980px){body:has(#v-captura:not([hidden])) #pie{padding-bottom:70px}}</style>
-<footer id="pie"><div class="w"><img id="plogo" alt="" hidden><div id="pinfo"></div></div></footer>
+<style>#pie{border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}#pie .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:18px 26px}#pie b{color:var(--ink);font-weight:650}#pie p+p{margin-top:2px}@media(max-width:980px){body:has(#v-captura:not([hidden])) #pie{padding-bottom:70px}}</style>
+<footer id="pie"><div class="w"><div id="pinfo"></div></div></footer>
 <style>
 #msg{position:fixed;left:max(16px,calc(50vw - 664px));bottom:12px;max-width:min(560px,calc(100vw - 32px));background:light-dark(#0f1738,#eceffc);color:light-dark(#fff,#0f1738);border-radius:9px;padding:9px 8px 9px 16px;box-shadow:0 8px 30px #0007;z-index:9;display:flex;gap:6px;align-items:center}#msg.bad{background:light-dark(#98160f,#ffb4ad);color:light-dark(#fff,#3a0503)}#msg button{flex:none;border:0;background:none;min-height:32px;padding:4px 9px;text-decoration:underline;text-underline-offset:3px}#msg button:first-of-type{font-weight:650}#msg :focus-visible{outline-color:currentColor}@media(max-width:980px){#msg{bottom:74px}}
 dialog{border:0;border-radius:12px;padding:24px;width:min(540px,calc(100vw - 32px));max-height:86vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0009;outline:1px solid var(--line)}dialog::backdrop{background:#050922b8}#cfl{max-height:50vh;overflow:auto}#ck{width:min(430px,calc(100vw - 32px))}
@@ -156,8 +156,8 @@ dialog{border:0;border-radius:12px;padding:24px;width:min(540px,calc(100vw - 32p
 <dialog id="ck" aria-labelledby="ckt"><form id="ckf"><h2 id="ckt"></h2><p class="mut" id="ckd" style="margin:8px 0 16px"></p><label for="ckc" style="font-weight:650" id="ckl"></label><input type="password" id="ckc" autocomplete="off" aria-describedby="cka" style="width:100%;margin-top:6px"><p id="cka" class="sm" style="margin-top:8px"></p><div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="b" id="ckx">Cancelar</button><button class="b p">Continuar</button></div></form></dialog>
 <div id="tip" hidden></div>
 <div id="msg" role="status" hidden><span></span><button id="msga" hidden></button><button id="msgx">Cerrar</button></div>
-<script src="config.js?v=1.7"></script>
-<script src="flash.js?v=1.7"></script>
-<script src="api.js?v=1.7"></script>
-<script src="app.js?v=1.7"></script>
+<script src="config.js?v=1.8"></script>
+<script src="flash.js?v=1.8"></script>
+<script src="api.js?v=1.8"></script>
+<script src="app.js?v=1.8"></script>
 </body></html>
